@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="container">
+  <section class="not-found" aria-labelledby="not-found-title">
+    <p class="eyebrow">Ошибка 404</p>
+    <h1 id="not-found-title">Страница не найдена</h1>
+    <p class="lead">Возможно, ссылка устарела или в адресе опечатка. Но у нас есть куда вернуться.</p>
+    <div class="not-found__actions">
+      <a class="button button--primary" href="{{ site.Home.RelPermalink }}">На главную</a>
+      <a class="button button--ghost" href="{{ "tests/" | relURL }}">Пройти тест</a>
+      <a class="button button--ghost" href="{{ "audio/" | relURL }}">Слушать аудио</a>
+    </div>
+  </section>
+</div>
+{{ end }}

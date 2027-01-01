@@ -2010,7 +2010,72 @@ h4 {
 }
 
 /* ==========================================================================
-   18. Адаптивность и reduced motion
+   18. Правовые страницы и 404
+   ========================================================================== */
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.site-footer__nav a {
+  color: rgba(250, 247, 242, 0.74);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.site-footer__nav a:hover {
+  color: var(--color-bg);
+  border-color: rgba(197, 160, 89, 0.65);
+}
+
+.prose .legal-contact {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-ink-soft);
+  background: rgba(243, 236, 228, 0.55);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.not-found {
+  max-width: var(--reading);
+  margin-inline: auto;
+  padding-block: clamp(1rem, 5vw, 3rem);
+  text-align: center;
+}
+
+.not-found .eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+.not-found h1 {
+  margin-bottom: 1rem;
+}
+
+.not-found .lead {
+  margin-inline: auto;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* ==========================================================================
+   19. Адаптивность и reduced motion
    ========================================================================== */
 
 @media (min-width: 30rem) {

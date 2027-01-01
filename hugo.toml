@@ -63,9 +63,17 @@ summaryLength = 30
 # SEO-параметры, которые используют шаблоны head и JSON-LD.
 [params.seo]
   defaultRobots = "index, follow"
-  twitterCard = "summary"
-  # ogImage = "images/og-default.jpg"
+  twitterCard = "summary_large_image"
+  ogImage = "images/og-default.jpg"
+  ogImageWidth = 1200
+  ogImageHeight = 630
+  ogImageAlt = "Женская энергия — мантры, медитации и практики"
   # twitterHandle = ""
+
+# TODO(legal): перед публикацией укажите юрлицо/ИП и контактный email.
+[params.legal]
+  owner = "Редакция портала «Женская энергия»"
+  email = ""
 
 # Коды подтверждения владения сайтом в поисковых системах.
 [params.verification]

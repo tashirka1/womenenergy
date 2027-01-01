@@ -1,0 +1,8 @@
+{{- $legal := site.Params.legal | default dict -}}
+{{- $owner := $legal.owner | default "Редакция портала «Женская энергия»" -}}
+<p class="legal-contact">
+  Владелец сайта: {{ $owner }}.
+  {{- with $legal.email }}
+  Связаться с редакцией: <a href="mailto:{{ . }}">{{ . }}</a>.
+  {{- end }}
+</p>
