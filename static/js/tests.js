@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  const initializedTests = new WeakSet();
+
   function element(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -69,22 +71,22 @@
   }
 
   function initTest(root) {
-    if (!root || root.dataset.testReady === 'true') return;
+    if (!root || initializedTests.has(root)) return;
 
     const stage = root.querySelector('[data-test-stage]');
     const configNode = root.querySelector('[data-test-config]');
     if (!stage || !configNode) return;
 
+    initializedTests.add(root);
+
     let config;
     try {
       config = JSON.parse(configNode.textContent);
     } catch (error) {
-      root.dataset.testReady = 'true';
       stage.appendChild(element('p', 'test__error', 'Не удалось загрузить тест. Обновите страницу.'));
       return;
     }
 
-    root.dataset.testReady = 'true';
     const testId = root.dataset.testId || 'test';
     const engine = config.engine || 'quiz';
     const results = Array.isArray(config.results) ? config.results : [];
@@ -220,7 +222,7 @@
         const bar = element('div', 'test__progress-bar');
         bar.setAttribute('aria-hidden', 'true');
         const fill = element('span');
-        fill.style.width = `${(index / questions.length) * 100}%`;
+        fill.style.width = `${((index + 1) / questions.length) * 100}%`;
         bar.appendChild(fill);
         stage.appendChild(bar);
 

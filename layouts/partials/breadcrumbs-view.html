@@ -1,0 +1,17 @@
+{{- $items := partial "breadcrumbs-data.html" . -}}
+{{- with $items }}
+{{- $count := len . -}}
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+  <ol role="list">
+    {{- range $index, $item := . }}
+    <li>
+      {{- if lt $index (sub $count 1) }}
+      <a href="{{ $item.url }}">{{ $item.name }}</a>
+      {{- else }}
+      <span aria-current="page">{{ $item.name }}</span>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+</nav>
+{{- end }}

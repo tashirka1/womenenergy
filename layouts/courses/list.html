@@ -5,6 +5,16 @@
     {{- $courses = $courses | append (dict "id" $id "offer" $offer) -}}
   {{- end -}}
 {{- end -}}
+{{- $topics := .Params.topics | default slice -}}
+{{- if not $topics -}}
+  {{- range $course := $courses -}}
+    {{- range $course.offer.topics -}}
+      {{- if not (in $topics .) -}}
+        {{- $topics = $topics | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 
 <div class="container">
   <header class="page-header">
@@ -22,11 +32,24 @@
   {{- end }}
 
   {{- if $courses }}
-  <div class="card-grid offer-grid">
-    {{- range $courses }}
-      {{ partial "offer-card.html" . }}
+  <section class="course-catalog" data-course-catalog aria-label="Каталог курсов">
+    {{- if $topics }}
+    <div class="course-filters" role="group" aria-label="Фильтр курсов по темам" data-course-filters>
+      <button class="course-filter" type="button" data-course-filter="all" aria-pressed="true" aria-controls="course-grid">Все</button>
+      {{- range $topics }}
+      <button class="course-filter" type="button" data-course-filter="{{ . | lower }}" aria-pressed="false" aria-controls="course-grid">{{ . }}</button>
+      {{- end }}
+    </div>
+    <p class="course-filters__status" role="status" aria-live="polite" data-course-filter-status></p>
     {{- end }}
-  </div>
+
+    <div class="card-grid offer-grid" id="course-grid" data-course-grid>
+      {{- range $courses }}
+        {{ partial "offer-card.html" . }}
+      {{- end }}
+    </div>
+    <p class="empty-state" data-course-empty hidden>По этой теме пока нет программ.</p>
+  </section>
   {{- else }}
   <p class="empty-state">Программы скоро появятся.</p>
   {{- end }}

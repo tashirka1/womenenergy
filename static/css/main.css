@@ -1874,7 +1874,142 @@ h4 {
 }
 
 /* ==========================================================================
-   16. Адаптивность и reduced motion
+   16. Аффирмации
+   ========================================================================== */
+
+.affirmations {
+  margin-block: 1.4rem 0;
+}
+
+.affirmations__list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.affirmation {
+  padding: clamp(1rem, 2.4vw, 1.3rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 252, 247, 0.62);
+  box-shadow: 0 8px 24px rgba(74, 52, 43, 0.06);
+}
+
+.affirmations .affirmation__text {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.affirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.affirmation__actions .button {
+  min-height: 2.45rem;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.72rem;
+}
+
+.affirmation__preview {
+  margin: 0.9rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--color-line);
+}
+
+.affirmation__preview img {
+  width: 100%;
+  max-width: 21rem;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.affirmation__preview-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.9rem;
+  margin-top: 0.65rem;
+  color: var(--color-ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.affirmation__download {
+  color: var(--color-rose-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.affirmation__download:hover {
+  color: var(--color-ink);
+}
+
+/* ==========================================================================
+   17. Фильтры каталога курсов
+   ========================================================================== */
+
+.course-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.course-filter {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-soft);
+  background: rgba(255, 252, 247, 0.55);
+  font-size: 0.71rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.course-filter:hover {
+  border-color: rgba(200, 138, 126, 0.45);
+  color: var(--color-ink);
+  background: rgba(255, 252, 247, 0.9);
+}
+
+.course-filter[aria-pressed="true"] {
+  border-color: rgba(197, 160, 89, 0.5);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.25);
+}
+
+.course-filters__status {
+  min-height: 1.5em;
+  margin-bottom: 1rem;
+  color: var(--color-ink-soft);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   18. Адаптивность и reduced motion
    ========================================================================== */
 
 @media (min-width: 30rem) {

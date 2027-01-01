@@ -16,7 +16,12 @@
   {{- $image = partial "resolve-url.html" (dict "value" $image) -}}
 {{- end -}}
 
-<aside class="offer-card" aria-label="Рекламное предложение" data-offer-id="{{ $id }}">
+<aside
+  class="offer-card"
+  aria-label="Рекламное предложение"
+  data-offer-id="{{ $id }}"
+  {{- with $offer.topics }} data-offer-topics="{{ delimit . "|" }}"{{ end }}
+>
   {{- with $image }}
   <div class="offer-card__media">
     <img src="{{ . }}" alt="{{ $imageAlt }}" loading="lazy" decoding="async">

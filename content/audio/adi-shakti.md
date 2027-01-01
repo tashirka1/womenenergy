@@ -6,7 +6,9 @@ description: "Мантра Ади Шакти: полный текст, пере�
 date: 2026-12-26T09:00:00+03:00
 slug: "adi-shakti"
 audio: "/audio/demo-432-pad.wav"
+audio_type: "audio/wav"
 duration: "0:32"
+duration_iso: "PT32S"
 tags:
   - "мантры"
   - "женская энергия"

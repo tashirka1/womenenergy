@@ -1,0 +1,10 @@
+{{- $items := slice -}}
+{{- if not .IsHome -}}
+  {{- $items = $items | append (dict "name" "Главная" "url" site.Home.RelPermalink "permalink" site.Home.Permalink) -}}
+  {{- $section := .CurrentSection -}}
+  {{- if and $section (not $section.IsHome) (ne $section.RelPermalink .RelPermalink) -}}
+    {{- $items = $items | append (dict "name" $section.Title "url" $section.RelPermalink "permalink" $section.Permalink) -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "name" (.Title | default site.Title) "url" .RelPermalink "permalink" .Permalink) -}}
+{{- end -}}
+{{- return $items -}}

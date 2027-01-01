@@ -6,7 +6,9 @@ description: "Медитация для возвращения ощущения 
 date: 2026-12-24T09:00:00+03:00
 slug: "napolnenie"
 audio_url: "/audio/demo-432-pad.wav"
+audio_type: "audio/wav"
 duration: "0:32"
+duration_iso: "PT32S"
 tags:
   - "медитации"
   - "наполнение"

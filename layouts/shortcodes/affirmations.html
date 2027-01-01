@@ -1,0 +1,31 @@
+{{- $items := .Page.Params.items -}}
+{{- if not $items -}}
+  {{- errorf "shortcode affirmations: во front matter страницы %s не заполнено поле items" .Page.RelPermalink -}}
+{{- else -}}
+<div class="affirmations" data-affirmations data-card-prefix="{{ .Page.Slug }}">
+  <ul class="affirmations__list" role="list">
+    {{- range $index, $text := $items }}
+    <li class="affirmation">
+      <blockquote class="affirmation__text">{{ $text }}</blockquote>
+      <div class="affirmation__actions">
+        <button class="button button--ghost" type="button" data-copy-text="{{ $text }}">Скопировать</button>
+        <button
+          class="button button--primary"
+          type="button"
+          data-card-text="{{ $text }}"
+          data-card-index="{{ add $index 1 }}"
+        >Карточка для соцсетей</button>
+      </div>
+      <figure class="affirmation__preview" data-card-preview hidden>
+        <img data-card-image alt="Карточка с фразой: {{ $text }}" width="1080" height="1350" decoding="async">
+        <figcaption class="affirmation__preview-caption">
+          <span data-card-status></span>
+          <a class="affirmation__download" data-card-download download>Скачать PNG</a>
+        </figcaption>
+      </figure>
+    </li>
+    {{- end }}
+  </ul>
+  <p class="visually-hidden" role="status" aria-live="polite" data-copy-status></p>
+</div>
+{{- end -}}

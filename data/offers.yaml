@@ -51,6 +51,50 @@ demo-edtech-course:
     - "психология"
     - "саморазвитие"
 
+demo-edtech-relationships:
+  kind: "course"
+  partner: "Онлайн-школа"
+  badge: "Курс"
+  title: "Психология отношений (демо)"
+  subtitle: "Демонстрационная карточка курса"
+  description: "Пример программы о границах, коммуникации и близости. Замените описание на реальное содержание курса."
+  url: "https://example.com/admitad/demo-relationships"
+  cta: "Узнать программу курса"
+  advertiser: ""
+  erid: ""
+  topics:
+    - "психология"
+    - "отношения"
+
+demo-edtech-sexology:
+  kind: "course"
+  partner: "Онлайн-школа"
+  badge: "Курс"
+  title: "Сексология и близость (демо)"
+  subtitle: "Демонстрационная карточка курса"
+  description: "Пример программы о телесности, желании и честном разговоре о потребностях."
+  url: "https://example.com/admitad/demo-sexology"
+  cta: "Узнать программу курса"
+  advertiser: ""
+  erid: ""
+  topics:
+    - "сексология"
+    - "отношения"
+
+demo-edtech-yoga:
+  kind: "course"
+  partner: "Онлайн-школа"
+  badge: "Курс"
+  title: "Йога для начинающих (демо)"
+  subtitle: "Демонстрационная карточка курса"
+  description: "Пример программы о мягком движении, дыхании и возвращении в тело."
+  url: "https://example.com/admitad/demo-yoga"
+  cta: "Узнать программу курса"
+  advertiser: ""
+  erid: ""
+  topics:
+    - "йога"
+
 demo-market-product:
   kind: "product"
   partner: "Яндекс Маркет"

@@ -63,7 +63,10 @@
   <script src="{{ "js/htmx.min.js" | relURL }}" defer></script>
   <script src="{{ "js/player.js" | relURL }}" defer></script>
   <script src="{{ "js/tests.js" | relURL }}" defer></script>
-  {{- /* JSON-LD подключается partial-ом «seo-schema.html» на SEO-шаге. */}}
+  <script src="{{ "js/affirmations.js" | relURL }}" defer></script>
+  <script src="{{ "js/courses.js" | relURL }}" defer></script>
+  {{- /* TODO(RSY): загрузчик context.js и модуль инициализации блоков добавить сюда. */}}
+  {{- partial "seo-schema.html" . }}
 </head>
 
 <body class="site" hx-boost="true">
@@ -102,6 +105,11 @@
   </header>
 
   <main id="main-content" class="site-main" tabindex="-1">
+    {{- if and (not .IsHome) (ne .Kind "404") }}
+    <div class="container">
+      {{ partial "breadcrumbs-view.html" . }}
+    </div>
+    {{- end }}
     {{ block "main" . }}{{ end }}
   </main>
 

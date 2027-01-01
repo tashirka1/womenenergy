@@ -1,0 +1,226 @@
+{{- $page := . -}}
+{{- $home := site.Home -}}
+{{- $lang := site.Language.Locale | default "ru" -}}
+{{- $siteDescription := site.Params.description | default "" -}}
+{{- $orgID := printf "%s#organization" $home.Permalink -}}
+{{- $websiteID := printf "%s#website" $home.Permalink -}}
+{{- $graph := slice -}}
+
+{{- $organization := dict
+  "@type" "Organization"
+  "@id" $orgID
+  "name" site.Title
+  "url" $home.Permalink
+  "description" $siteDescription
+-}}
+{{- $graph = $graph | append $organization -}}
+
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $websiteID
+  "name" site.Title
+  "url" $home.Permalink
+  "description" $siteDescription
+  "inLanguage" $lang
+  "publisher" (dict "@id" $orgID)
+-}}
+{{- $graph = $graph | append $website -}}
+
+{{- $breadcrumbs := partial "breadcrumbs-data.html" $page -}}
+{{- $hasBreadcrumbs := gt (len $breadcrumbs) 0 -}}
+{{- $breadcrumbID := printf "%s#breadcrumb" $page.Permalink -}}
+{{- if $hasBreadcrumbs -}}
+  {{- $crumbItems := slice -}}
+  {{- range $index, $crumb := $breadcrumbs -}}
+    {{- $crumbItems = $crumbItems | append (dict
+      "@type" "ListItem"
+      "position" (add $index 1)
+      "name" $crumb.name
+      "item" $crumb.permalink
+    ) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict
+    "@type" "BreadcrumbList"
+    "@id" $breadcrumbID
+    "itemListElement" $crumbItems
+  ) -}}
+{{- end -}}
+
+{{- $isHome := $page.IsHome -}}
+{{- $isRegular := $page.IsPage -}}
+{{- $isList := and (in (slice "section" "taxonomy" "term") $page.Kind) (not $isHome) -}}
+{{- $section := $page.Section -}}
+{{- $isAudio := and $isRegular (in (slice "audio" "meditations") $section) -}}
+{{- $isTest := and $isRegular (eq $section "tests") -}}
+{{- $isGuide := and $isRegular (eq $section "guides") -}}
+{{- $datePublished := "" -}}
+{{- if not $page.Date.IsZero -}}
+  {{- $datePublished = $page.Date.Format "2006-01-02T15:04:05-07:00" -}}
+{{- end -}}
+{{- $dateModified := $datePublished -}}
+{{- if not $page.Lastmod.IsZero -}}
+  {{- $dateModified = $page.Lastmod.Format "2006-01-02T15:04:05-07:00" -}}
+{{- end -}}
+{{- $mainEntity := false -}}
+
+{{- if and $isRegular (not $isTest) -}}
+  {{- $articleID := printf "%s#article" $page.Permalink -}}
+  {{- $article := dict
+    "@type" "Article"
+    "@id" $articleID
+    "headline" $page.Title
+    "description" ($page.Description | default $siteDescription)
+    "inLanguage" $lang
+    "author" (dict "@id" $orgID)
+    "publisher" (dict "@id" $orgID)
+    "mainEntityOfPage" (dict "@id" $page.Permalink)
+  -}}
+  {{- with $datePublished -}}
+    {{- $article = merge $article (dict "datePublished" .) -}}
+  {{- end -}}
+  {{- with $dateModified -}}
+    {{- $article = merge $article (dict "dateModified" .) -}}
+  {{- end -}}
+  {{- with $page.CurrentSection -}}
+    {{- if not .IsHome -}}
+      {{- $article = merge $article (dict "articleSection" .Title) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $page.WordCount -}}
+    {{- $article = merge $article (dict "wordCount" $page.WordCount) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $article -}}
+  {{- $mainEntity = dict "@id" $articleID -}}
+{{- end -}}
+
+{{- if $isAudio -}}
+  {{- $audioSource := $page.Params.audio_url | default $page.Params.audio | default "" -}}
+  {{- if $audioSource -}}
+    {{- $audioID := printf "%s#audio" $page.Permalink -}}
+    {{- $audio := dict
+      "@type" "AudioObject"
+      "@id" $audioID
+      "name" $page.Title
+      "description" ($page.Description | default "")
+      "contentUrl" (partial "absolute-url.html" (dict "value" $audioSource))
+      "encodingFormat" ($page.Params.audio_type | default "audio/mpeg")
+      "inLanguage" $lang
+      "mainEntityOfPage" (dict "@id" $page.Permalink)
+    -}}
+    {{- with $page.Params.duration_iso -}}
+      {{- $audio = merge $audio (dict "duration" .) -}}
+    {{- end -}}
+    {{- with $datePublished -}}
+      {{- $audio = merge $audio (dict "uploadDate" .) -}}
+    {{- end -}}
+    {{- $graph = $graph | append $audio -}}
+    {{- $mainEntity = dict "@id" $audioID -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with $page.Params.faq -}}
+  {{- $questions := slice -}}
+  {{- range . -}}
+    {{- $questions = $questions | append (dict
+      "@type" "Question"
+      "name" .q
+      "acceptedAnswer" (dict "@type" "Answer" "text" .a)
+    ) -}}
+  {{- end -}}
+  {{- if $questions -}}
+    {{- $graph = $graph | append (dict
+      "@type" "FAQPage"
+      "@id" (printf "%s#faq" $page.Permalink)
+      "mainEntity" $questions
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $isTest -}}
+  {{- $quizID := printf "%s#quiz" $page.Permalink -}}
+  {{- $quiz := dict
+    "@type" "Quiz"
+    "@id" $quizID
+    "name" $page.Title
+    "description" ($page.Description | default "")
+    "inLanguage" $lang
+    "mainEntityOfPage" (dict "@id" $page.Permalink)
+  -}}
+  {{- with $datePublished -}}
+    {{- $quiz = merge $quiz (dict "datePublished" .) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $quiz -}}
+  {{- $mainEntity = dict "@id" $quizID -}}
+{{- end -}}
+
+{{- $rawItems := slice -}}
+{{- $offers := hugo.Data.offers | default dict -}}
+{{- if and $isList (eq $section "courses") -}}
+  {{- range $offerID, $offer := $offers -}}
+    {{- if and (in (slice "course" "webinar") ($offer.kind | default "")) $offer.title -}}
+      {{- $rawItems = $rawItems | append (partial "offer-schema-item.html" (dict "offer" $offer "id" $offerID)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if $isList -}}
+  {{- $pages := $page.RegularPages -}}
+  {{- if not $pages -}}
+    {{- $pages = $page.Pages -}}
+  {{- end -}}
+  {{- range $pages -}}
+    {{- $rawItems = $rawItems | append (dict "name" .Title "url" .Permalink) -}}
+  {{- end -}}
+{{- else if and $isGuide $page.Params.offers -}}
+  {{- range $offerID := $page.Params.offers -}}
+    {{- $offer := index $offers $offerID -}}
+    {{- if $offer -}}
+      {{- $rawItems = $rawItems | append (partial "offer-schema-item.html" (dict "offer" $offer "id" $offerID)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $itemListID := printf "%s#itemlist" $page.Permalink -}}
+{{- if gt (len $rawItems) 0 -}}
+  {{- $listItems := slice -}}
+  {{- range $index, $raw := $rawItems -}}
+    {{- $listItem := dict "@type" "ListItem" "position" (add $index 1) "name" $raw.name -}}
+    {{- with $raw.url -}}
+      {{- $listItem = merge $listItem (dict "url" .) -}}
+    {{- else -}}
+      {{- $listItem = merge $listItem (dict "item" $raw) -}}
+    {{- end -}}
+    {{- $listItems = $listItems | append $listItem -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict
+    "@type" "ItemList"
+    "@id" $itemListID
+    "numberOfItems" (len $listItems)
+    "itemListElement" $listItems
+  ) -}}
+  {{- if $isList -}}
+    {{- $mainEntity = dict "@id" $itemListID -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $pageType := "WebPage" -}}
+{{- if $isList -}}
+  {{- $pageType = "CollectionPage" -}}
+{{- end -}}
+{{- $webPage := dict
+  "@type" $pageType
+  "@id" $page.Permalink
+  "url" $page.Permalink
+  "name" ($page.Title | default site.Title)
+  "description" ($page.Description | default $siteDescription)
+  "inLanguage" $lang
+  "isPartOf" (dict "@id" $websiteID)
+-}}
+{{- if $hasBreadcrumbs -}}
+  {{- $webPage = merge $webPage (dict "breadcrumb" (dict "@id" $breadcrumbID)) -}}
+{{- end -}}
+{{- if $mainEntity -}}
+  {{- $webPage = merge $webPage (dict "mainEntity" $mainEntity) -}}
+{{- end -}}
+{{- $graph = $graph | append $webPage -}}
+
+{{- $schema := dict "@context" "https://schema.org" "@graph" $graph -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>

@@ -1,0 +1,20 @@
+{{- $offer := .offer -}}
+{{- $kind := $offer.kind | default "" -}}
+{{- $type := "Product" -}}
+{{- if in (slice "course" "webinar") $kind -}}
+  {{- $type = "Course" -}}
+{{- else if eq $kind "book" -}}
+  {{- $type = "Book" -}}
+{{- else if eq $kind "movie" -}}
+  {{- $type = "Movie" -}}
+{{- end -}}
+{{- $item := dict "@type" $type "name" ($offer.title | default "") -}}
+{{- with $offer.description -}}
+  {{- $item = merge $item (dict "description" .) -}}
+{{- end -}}
+{{- if eq $type "Course" -}}
+  {{- with $offer.partner -}}
+    {{- $item = merge $item (dict "provider" (dict "@type" "Organization" "name" .)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $item -}}

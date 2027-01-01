@@ -6,7 +6,9 @@ description: "Мягкий звуковой пэд, настроенный на 
 date: 2026-12-25T09:00:00+03:00
 slug: "chastota-432-gc"
 audio: "/audio/demo-432-pad.wav"
+audio_type: "audio/wav"
 duration: "0:32"
+duration_iso: "PT32S"
 tags:
   - "432 Гц"
   - "звук"

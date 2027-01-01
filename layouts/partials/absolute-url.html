@@ -1,0 +1,10 @@
+{{- /*
+  Возвращает абсолютный URL с учётом baseURL и подпапки GitHub Pages.
+  Внешние URL возвращаются без изменений.
+*/ -}}
+{{- $value := .value | default "" -}}
+{{- if and $value (not (or (hasPrefix $value "http://") (hasPrefix $value "https://") (hasPrefix $value "//"))) -}}
+  {{- $value = replaceRE "^/+" "" $value -}}
+  {{- $value = $value | absURL -}}
+{{- end -}}
+{{- return $value -}}
