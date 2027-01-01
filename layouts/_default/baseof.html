@@ -1,0 +1,183 @@
+{{- $isHome := .IsHome -}}
+{{- $siteTitle := site.Title -}}
+{{- $pageTitle := .Title | default $siteTitle -}}
+{{- if $isHome -}}
+  {{- $pageTitle = printf "%s — %s" $siteTitle (site.Params.tagline | default $siteTitle) -}}
+{{- else if .Params.seoTitle -}}
+  {{- $pageTitle = .Params.seoTitle -}}
+{{- else -}}
+  {{- $pageTitle = printf "%s — %s" $pageTitle $siteTitle -}}
+{{- end -}}
+{{- $description := .Description | default site.Params.description | default $siteTitle -}}
+{{- $robots := .Params.robots | default site.Params.seo.defaultRobots | default "index, follow" -}}
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "ru" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ $pageTitle }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta name="robots" content="{{ $robots }}">
+  <meta name="theme-color" content="#FAF7F2">
+  <link rel="canonical" href="{{ .Permalink }}">
+
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:site_name" content="{{ $siteTitle }}">
+  <meta property="og:title" content="{{ $pageTitle }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:locale" content="{{ site.Params.locale | default "ru_RU" }}">
+  {{- with site.Params.seo.ogImage }}
+  <meta property="og:image" content="{{ . | absURL }}">
+    {{- with site.Params.seo.ogImageWidth }}
+  <meta property="og:image:width" content="{{ . }}">
+    {{- end }}
+    {{- with site.Params.seo.ogImageHeight }}
+  <meta property="og:image:height" content="{{ . }}">
+    {{- end }}
+  {{- end }}
+  {{- with site.Params.seo.twitterCard }}
+  <meta name="twitter:card" content="{{ . }}">
+  {{- end }}
+  {{- with site.Params.seo.twitterHandle }}
+  <meta name="twitter:site" content="{{ . }}">
+  {{- end }}
+  {{- with site.Params.verification.yandex }}
+  <meta name="yandex-verification" content="{{ . }}">
+  {{- end }}
+  {{- with site.Params.verification.google }}
+  <meta name="google-site-verification" content="{{ . }}">
+  {{- end }}
+
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $siteTitle }}">
+  {{- end }}
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+
+  {{- /* htmx обязателен до player.js: hx-boost и hx-preserve работают по всему сайту. */}}
+  <script src="{{ "js/htmx.min.js" | relURL }}" defer></script>
+  <script src="{{ "js/player.js" | relURL }}" defer></script>
+  {{- /* JSON-LD подключается partial-ом «seo-schema.html» на SEO-шаге. */}}
+</head>
+
+<body class="site" hx-boost="true">
+  <a class="skip-link" href="#main-content" hx-boost="false">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ $siteTitle }} — на главную">
+        <span class="brand__mark" aria-hidden="true">✦</span>
+        <span class="brand__text">
+          <span class="brand__name">{{ $siteTitle }}</span>
+          {{- with site.Params.tagline }}
+          <span class="brand__tagline">{{ . }}</span>
+          {{- end }}
+        </span>
+      </a>
+
+      {{- $currentPath := .RelPermalink -}}
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list" role="list">
+          {{- range site.Menus.main }}
+            {{- $itemURL := .URL | relURL -}}
+            {{- $isCurrent := eq $currentPath $itemURL -}}
+            {{- $isSection := and (ne .URL "/") (hasPrefix $currentPath $itemURL) -}}
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link"
+                href="{{ $itemURL }}"
+                {{- if or $isCurrent $isSection }} aria-current="page"{{ end }}
+              >{{ .Name }}</a>
+            </li>
+          {{- end }}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand">{{ $siteTitle }}</p>
+      <p class="site-footer__copy">© {{ now.Year }} {{ $siteTitle }}. Все права защищены.</p>
+      <p class="site-footer__note">Материалы сайта носят информационный характер и не заменяют консультацию специалиста.</p>
+    </div>
+  </footer>
+
+  {{- /*
+    Контракт для static/js/player.js:
+    - плеер ищется по [data-player], аудио — по [data-player-audio];
+    - кнопки: [data-player-toggle], [data-player-mute], [data-player-seek];
+    - метаданные: [data-player-title], [data-player-subtitle], [data-player-link];
+    - таймкоды: [data-player-current], [data-player-duration];
+    - скрытые иконки переключаются через hidden;
+    - hx-preserve сохраняет DOM и состояние <audio> при hx-boost-переходах.
+  */}}
+  <div
+    id="site-player"
+    class="player"
+    role="region"
+    aria-label="Аудиоплеер"
+    data-player
+    hx-preserve="true"
+    hidden
+  >
+    <div class="player__inner">
+      <audio id="global-audio" class="player__audio" preload="none" data-player-audio></audio>
+
+      <button class="player__toggle" type="button" data-player-toggle aria-label="Воспроизвести">
+        <svg class="player__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" data-player-icon="play">
+          <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/>
+        </svg>
+        <svg class="player__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" data-player-icon="pause" hidden>
+          <path d="M8.5 5.5v13M15.5 5.5v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="player__track">
+        <a class="player__title" href="#" data-player-link>
+          <span data-player-title>Выберите трек</span>
+        </a>
+        <span class="player__subtitle" data-player-subtitle></span>
+      </div>
+
+      <div class="player__timeline">
+        <input
+          class="player__seek"
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="0"
+          data-player-seek
+          aria-label="Позиция воспроизведения"
+        >
+        <div class="player__time" aria-hidden="true">
+          <span data-player-current>0:00</span>
+          <span class="player__time-sep">/</span>
+          <span data-player-duration>0:00</span>
+        </div>
+      </div>
+
+      <button class="player__mute" type="button" data-player-mute aria-label="Выключить звук" aria-pressed="false">
+        <svg class="player__icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" data-player-icon="volume">
+          <path d="M4 9.5h3l4-3.5v12l-4-3.5H4z" fill="currentColor"/>
+          <path d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <svg class="player__icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" data-player-icon="muted" hidden>
+          <path d="M4 9.5h3l4-3.5v12l-4-3.5H4z" fill="currentColor"/>
+          <path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="visually-hidden" role="status" aria-live="polite" data-player-status></div>
+  </div>
+
+  <noscript>
+    <p class="noscript-note">Для прослушивания аудио и прохождения тестов включите JavaScript.</p>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,114 @@
+# ============================================================
+#  «Женская энергия» — конфигурация Hugo
+#  Hugo Extended 0.174.0, статическая сборка без Node.js
+#
+#  В GitHub Actions baseURL подставляется автоматически
+#  из шага actions/configure-pages. Для локальной production-
+#  сборки замените адрес ниже на реальный домен.
+# ============================================================
+
+baseURL = "https://example.com/"
+locale = "ru-RU"
+defaultContentLanguage = "ru"
+defaultContentLanguageInSubdir = false
+title = "Женская энергия"
+timeZone = "Europe/Moscow"
+
+# --- URL и индексация ---
+uglyURLs = false
+enableRobotsTXT = true
+summaryLength = 30
+
+[pagination]
+  pagerSize = 12
+
+# Плоские ЧПУ: без дат, вложенных папок и лишних сегментов.
+[permalinks.page]
+  audio = "/audio/:slug/"
+  meditations = "/meditations/:slug/"
+  practices = "/practices/:slug/"
+  affirmations = "/affirmations/:slug/"
+  tests = "/tests/:slug/"
+  blog = "/blog/:slug/"
+  guides = "/guides/:slug/"
+  courses = "/courses/:slug/"
+
+# --- Таксономии ---
+# Разделы уже выполняют роль категорий, поэтому category можно
+# использовать только для сквозных смысловых групп.
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[sitemap]
+  changeFreq = "weekly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+# --- Markdown ---
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+# --- Общие параметры сайта ---
+[params]
+  tagline = "Мантры · медитации · практики"
+  description = "Мантры, медитации, практики, аффирмации и тесты для раскрытия женской энергии, внутренней опоры и спокойствия."
+  locale = "ru_RU"
+
+# SEO-параметры, которые используют шаблоны head и JSON-LD.
+[params.seo]
+  defaultRobots = "index, follow"
+  twitterCard = "summary"
+  # ogImage = "images/og-default.jpg"
+  # twitterHandle = ""
+
+# Коды подтверждения владения сайтом в поисковых системах.
+[params.verification]
+  yandex = ""
+  google = ""
+
+# --- Главное меню ---
+[[menus.main]]
+  name = "Аудио"
+  url = "/audio/"
+  weight = 10
+
+[[menus.main]]
+  name = "Медитации"
+  url = "/meditations/"
+  weight = 20
+
+[[menus.main]]
+  name = "Практики"
+  url = "/practices/"
+  weight = 30
+
+[[menus.main]]
+  name = "Аффирмации"
+  url = "/affirmations/"
+  weight = 40
+
+[[menus.main]]
+  name = "Тесты"
+  url = "/tests/"
+  weight = 50
+
+[[menus.main]]
+  name = "Блог"
+  url = "/blog/"
+  weight = 60
+
+[[menus.main]]
+  name = "Подборки"
+  url = "/guides/"
+  weight = 70
+
+[[menus.main]]
+  name = "Курсы"
+  url = "/courses/"
+  weight = 80
