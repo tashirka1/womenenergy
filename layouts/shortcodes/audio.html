@@ -1,0 +1,105 @@
+{{- $id := .Get "id" -}}
+{{- if not $id -}}
+  {{- $id = .Get 0 -}}
+{{- end -}}
+
+{{- $page := false -}}
+{{- $valid := true -}}
+
+{{- if $id -}}
+  {{- $page = site.GetPage (printf "/audio/%s" $id) -}}
+  {{- if not $page -}}
+    {{- $page = site.GetPage (printf "/meditations/%s" $id) -}}
+  {{- end -}}
+  {{- if not $page -}}
+    {{- $valid = false -}}
+    {{- errorf "shortcode audio: страница с id %q не найдена в /audio/ или /meditations/ (страница: %s)" $id .Page.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $src := .Get "src" -}}
+{{- $title := .Get "title" -}}
+{{- $subtitle := .Get "subtitle" -}}
+{{- $link := .Get "link" -}}
+{{- $linkFromPage := false -}}
+
+{{- if $page -}}
+  {{- if not $src -}}
+    {{- $src = $page.Params.audio_url | default $page.Params.audio -}}
+  {{- end -}}
+  {{- if not $title -}}
+    {{- $title = $page.Title -}}
+  {{- end -}}
+  {{- if not $subtitle -}}
+    {{- $subtitle = $page.Params.subtitle -}}
+  {{- end -}}
+  {{- if not $link -}}
+    {{- $link = $page.RelPermalink -}}
+    {{- $linkFromPage = true -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $title -}}
+  {{- $title = "Аудиотрек" -}}
+{{- end -}}
+
+{{- if and $page (not $subtitle) -}}
+  {{- if eq $page.Section "meditations" -}}
+    {{- $subtitle = "Медитация" -}}
+  {{- else -}}
+    {{- $subtitle = "Аудио" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $valid -}}
+  {{- if not $src -}}
+    {{- $valid = false -}}
+    {{- errorf "shortcode audio: не указан источник. Передайте src=... или используйте id=... с полем audio/audio_url во front matter." -}}
+  {{- else -}}
+    {{- $src = partial "resolve-url.html" (dict "value" $src) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if and $valid $link -}}
+  {{- if not $linkFromPage -}}
+    {{- $link = partial "resolve-url.html" (dict "value" $link) -}}
+  {{- end -}}
+  {{- if eq $link .Page.RelPermalink -}}
+    {{- $link = "" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $valid -}}
+<div class="audio-embed">
+  <button
+    class="audio-embed__button"
+    type="button"
+    data-audio-trigger
+    data-audio-src="{{ $src }}"
+    data-audio-title="{{ $title }}"
+    data-audio-subtitle="{{ $subtitle }}"
+    aria-pressed="false"
+  >
+    <span class="audio-embed__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" data-audio-icon="play">
+        <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/>
+      </svg>
+      <svg viewBox="0 0 24 24" width="22" height="22" data-audio-icon="pause" hidden>
+        <path d="M8.5 5.5v13M15.5 5.5v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="audio-embed__text">
+      {{- with $subtitle }}
+      <span class="audio-embed__subtitle">{{ . }}</span>
+      {{- end }}
+      <span class="audio-embed__title">{{ $title }}</span>
+    </span>
+    <span class="audio-embed__label" data-audio-label>Слушать</span>
+  </button>
+  {{- with $link }}
+  <a class="audio-embed__link" href="{{ . }}">
+    Текст и описание <span aria-hidden="true">→</span>
+  </a>
+  {{- end }}
+</div>
+{{- end -}}

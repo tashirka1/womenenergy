@@ -1,0 +1,11 @@
+{{- /*
+  Возвращает URL ассета с учётом baseURL (включая подпапку GitHub Pages).
+  Внешние URL, mailto:, tel: и якоря возвращаются без изменений.
+  Пример: "/audio/test.wav" → "/repository/audio/test.wav".
+*/ -}}
+{{- $value := .value | default "" -}}
+{{- if and $value (not (or (hasPrefix $value "http://") (hasPrefix $value "https://") (hasPrefix $value "//") (hasPrefix $value "mailto:") (hasPrefix $value "tel:") (hasPrefix $value "#"))) -}}
+  {{- $value = replaceRE "^/+" "" $value -}}
+  {{- $value = $value | relURL -}}
+{{- end -}}
+{{- return $value -}}

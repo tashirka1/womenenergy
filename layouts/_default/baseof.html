@@ -52,6 +52,11 @@
   {{- with site.Home.OutputFormats.Get "rss" }}
   <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $siteTitle }}">
   {{- end }}
+  <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+
+  {{- /* Основные начертания выше первого экрана: только кириллица. */}}
+  <link rel="preload" href="{{ "fonts/cormorant-garamond/cormorant-garamond-cyrillic.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/nunito-sans/nunito-sans-cyrillic.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
 
   {{- /* htmx обязателен до player.js: hx-boost и hx-preserve работают по всему сайту. */}}
@@ -111,7 +116,7 @@
     Контракт для static/js/player.js:
     - плеер ищется по [data-player], аудио — по [data-player-audio];
     - кнопки: [data-player-toggle], [data-player-mute], [data-player-seek];
-    - метаданные: [data-player-title], [data-player-subtitle], [data-player-link];
+    - метаданные: [data-player-title], [data-player-subtitle];
     - таймкоды: [data-player-current], [data-player-duration];
     - скрытые иконки переключаются через hidden;
     - hx-preserve сохраняет DOM и состояние <audio> при hx-boost-переходах.
@@ -138,9 +143,7 @@
       </button>
 
       <div class="player__track">
-        <a class="player__title" href="#" data-player-link>
-          <span data-player-title>Выберите трек</span>
-        </a>
+        <span class="player__title" data-player-title>Выберите трек</span>
         <span class="player__subtitle" data-player-subtitle></span>
       </div>
 

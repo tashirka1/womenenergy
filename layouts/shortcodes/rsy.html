@@ -1,0 +1,21 @@
+{{- $id := .Get "id" -}}
+{{- if not $id -}}
+  {{- $id = .Get 0 -}}
+{{- end -}}
+
+{{- if not $id -}}
+  {{- errorf "shortcode rsy: укажите id рекламного блока, например {{< rsy id=\"R-A-123456-7\" >}}" -}}
+{{- else -}}
+  {{- $height := .Get "height" | default 280 | int -}}
+  {{- $frameID := printf "yandex_rtb_%s_%d" ($id | anchorize) .Ordinal -}}
+<div
+  class="rsy-slot"
+  role="region"
+  aria-label="Рекламный блок"
+  data-rsy-id="{{ $id }}"
+  data-rsy-container="{{ $frameID }}"
+  style="--rsy-min-height: {{ $height }}px"
+>
+  <div id="{{ $frameID }}" class="rsy-slot__frame"></div>
+</div>
+{{- end -}}
