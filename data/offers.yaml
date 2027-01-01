@@ -65,3 +65,18 @@ demo-market-product:
   topics:
     - "практики"
     - "атмосфера"
+
+demo-pharmacy-vitamins:
+  kind: "supplement"
+  partner: "Аптека"
+  badge: "Витамины"
+  title: "Витамин D3 (демо)"
+  subtitle: "Демонстрационная карточка БАДа"
+  description: "Пример карточки для раздела о витаминах и поддержке организма. Перед применением любых добавок стоит проконсультироваться со специалистом."
+  url: "https://example.com/admitad/demo-vitamins"
+  cta: "Проверить наличие"
+  advertiser: ""
+  erid: ""
+  topics:
+    - "витамины"
+    - "здоровье"

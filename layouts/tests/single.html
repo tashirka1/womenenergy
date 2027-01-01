@@ -1,0 +1,68 @@
+{{ define "main" }}
+{{- $page := . -}}
+{{- $engine := .Params.engine | default "quiz" -}}
+{{- $results := .Params.results | default slice -}}
+{{- $questions := .Params.questions | default slice -}}
+{{- $config := dict
+  "engine" $engine
+  "scoring" (.Params.scoring | default "")
+  "result_dimension" (.Params.result_dimension | default "")
+  "questions" $questions
+  "results" $results
+-}}
+{{- $hasOffers := false -}}
+{{- range $results -}}
+  {{- if .offers -}}
+    {{- $hasOffers = true -}}
+  {{- end -}}
+{{- end -}}
+
+<article class="container">
+  <header class="page-header">
+    <p class="eyebrow">{{ partial "content-eyebrow.html" . }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  {{- with .Content }}
+  <div class="prose page-intro">
+    {{ . }}
+  </div>
+  {{- end }}
+
+  <section
+    class="test"
+    data-test-engine="{{ $engine }}"
+    data-test-id="{{ .Slug }}"
+    aria-label="Интерактивный тест: {{ .Title }}"
+  >
+    <div class="test__stage" data-test-stage></div>
+    <script type="application/json" data-test-config>{{ $config | jsonify | safeJS }}</script>
+
+    {{- if $hasOffers }}
+    <h3 class="test__offers-title" data-test-offers-title hidden>Персональная рекомендация</h3>
+    {{- end }}
+
+    <div class="test__offers" data-test-offers>
+      {{- $offers := hugo.Data.offers | default dict -}}
+      {{- range $result := $results -}}
+        {{- $resultID := $result.id -}}
+        {{- range $offerID := $result.offers -}}
+          {{- $offer := index $offers $offerID -}}
+          {{- if not $offer -}}
+            {{- errorf "tests: оффер %q из результата %q не найден в data/offers.yaml (%s)" $offerID $resultID $page.RelPermalink -}}
+          {{- else -}}
+          <div class="test__offer" data-test-offer="{{ $resultID }}" hidden>
+            {{ partial "offer-card.html" (dict "id" $offerID "offer" $offer) }}
+          </div>
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    </div>
+
+    <noscript><p class="test__hint">Для прохождения теста включите JavaScript.</p></noscript>
+  </section>
+</article>
+{{ end }}

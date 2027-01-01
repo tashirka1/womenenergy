@@ -5,6 +5,11 @@
 {{- if not $popular -}}
   {{- $popular = first 3 ($blogPages.ByDate.Reverse) -}}
 {{- end -}}
+{{- $testPage := site.GetPage (printf "/tests/%s" (.Params.featured_test | default "uroven-energii")) -}}
+{{- $testURL := "tests/" | relURL -}}
+{{- with $testPage -}}
+  {{- $testURL = .RelPermalink -}}
+{{- end -}}
 
 <div class="container">
   <section class="home-hero{{ if not .Content }} home-hero--single{{ end }}" aria-labelledby="home-title">
@@ -15,7 +20,7 @@
       <p class="lead home-hero__lead">{{ . }}</p>
       {{- end }}
       <div class="home-hero__actions">
-        <a class="button button--primary" href="{{ "tests/" | relURL }}">Пройти тест</a>
+        <a class="button button--primary" href="{{ $testURL }}">Пройти тест</a>
         <a class="button button--ghost" href="{{ "audio/" | relURL }}">Слушать аудио</a>
       </div>
     </div>
