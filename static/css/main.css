@@ -1881,7 +1881,7 @@ h4 {
   margin-block: 1.4rem 0;
 }
 
-.affirmations__list {
+.affirmations .affirmations__list {
   display: grid;
   gap: 0.8rem;
   margin: 0;
@@ -1889,7 +1889,8 @@ h4 {
   list-style: none;
 }
 
-.affirmation {
+.affirmations .affirmation {
+  margin: 0;
   padding: clamp(1rem, 2.4vw, 1.3rem);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
@@ -1909,26 +1910,26 @@ h4 {
   line-height: 1.35;
 }
 
-.affirmation__actions {
+.affirmations .affirmation__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
   margin-top: 0.8rem;
 }
 
-.affirmation__actions .button {
+.affirmations .affirmation__actions .button {
   min-height: 2.45rem;
   padding: 0.55rem 0.95rem;
   font-size: 0.72rem;
 }
 
-.affirmation__preview {
+.affirmations .affirmation__preview {
   margin: 0.9rem 0 0;
   padding-top: 0.9rem;
   border-top: 1px dashed var(--color-line);
 }
 
-.affirmation__preview img {
+.affirmations .affirmation__preview img {
   width: 100%;
   max-width: 21rem;
   height: auto;
@@ -1936,7 +1937,7 @@ h4 {
   box-shadow: var(--shadow-card);
 }
 
-.affirmation__preview-caption {
+.affirmations .affirmation__preview-caption {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1948,14 +1949,14 @@ h4 {
   line-height: 1.5;
 }
 
-.affirmation__download {
+.affirmations .affirmation__download {
   color: var(--color-rose-ink);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 
-.affirmation__download:hover {
+.affirmations .affirmation__download:hover {
   color: var(--color-ink);
 }
 
