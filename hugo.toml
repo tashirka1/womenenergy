@@ -19,6 +19,12 @@ uglyURLs = false
 enableRobotsTXT = true
 summaryLength = 30
 
+# Сохраняем кавычки в HTML-атрибутах после --minify. Некоторые соцсети
+# разбирают og:image/twitter:image регулярками и не видят значения без
+# кавычек (property=og:image вместо property="og:image").
+[minify.tdewolff.html]
+  keepQuotes = true
+
 [pagination]
   pagerSize = 12
 
@@ -65,6 +71,7 @@ summaryLength = 30
   defaultRobots = "index, follow"
   twitterCard = "summary_large_image"
   ogImage = "images/og-default.jpg"
+  ogImageType = "image/jpeg"
   ogImageWidth = 1200
   ogImageHeight = 630
   ogImageAlt = "Женская энергия — мантры, медитации и практики"

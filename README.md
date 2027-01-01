@@ -83,9 +83,17 @@ Production-домен — `https://topbeaty.ru/`. В CI `baseURL` подстав
 
 - `/privacy/`, `/cookies/` и `/advertising/` — шаблоны юридических документов. Владелец и контактный email подставляются из `[params.legal]` в `hugo.toml`. Контактный email уже заполнен (`tashirka1@gmail.com`), владелец указан как редакция; перед публикацией укажите юрлицо/ИП и проверьте тексты у юриста.
 - `layouts/404.html` — брендированная страница «Страница не найдена» с `noindex, follow` и ссылками на главную, тесты и аудио.
-- `static/images/og-default.jpg` — OG-картинка 1200×630; мета-теги `og:image`, `og:image:alt` и `twitter:image` выводятся в `baseof.html`.
+- `static/images/og-default.jpg` — baseline JPEG 1200×630; мета-теги `og:image`, `og:image:secure_url`, `og:image:type`, `og:image:alt` и `twitter:image` выводятся в `baseof.html`.
 - В workflow после сборки добавлена проверка: если в `/blog/` появится внешняя ссылка `<a href="http…">`, сборка завершится ошибкой.
 - Оставшиеся задачи и порядок запуска — в [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md).
+
+## Соцсети
+
+Для превью в мессенджерах и соцсетях на всех страницах выводятся `og:image`, `og:image:width/height`, `og:image:alt`, `twitter:card=summary_large_image`, `twitter:image`, `twitter:title` и `twitter:description`. Картинка — `static/images/og-default.jpg`.
+
+В `hugo.toml` включён `minify.tdewolff.html.keepQuotes = true`: без него `--minify` убирает кавычки у атрибутов (`property=og:image`), и часть соцсетей не находит картинку.
+
+Соцсети кешируют превью по URL страницы. Если ссылку делили до появления `og:image` или картинка менялась, старый кеш может показывать превью без изображения. После деплоя обновите кеш: Telegram — бот `@WebpageBot`, VK/OK — повторная публикация ссылки или кнопка обновления превью, Facebook — Sharing Debugger, X — Card Validator. Для быстрой проверки можно открыть страницу с параметром `?v=2`.
 
 ## Шорткоды
 

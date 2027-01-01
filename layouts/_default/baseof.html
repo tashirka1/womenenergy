@@ -36,6 +36,8 @@
   {{- with site.Params.seo.ogImage }}
     {{- $ogImage := . | absURL }}
   <meta property="og:image" content="{{ $ogImage }}">
+  <meta property="og:image:secure_url" content="{{ $ogImage }}">
+  <meta property="og:image:type" content="{{ site.Params.seo.ogImageType | default "image/jpeg" }}">
   <meta name="twitter:image" content="{{ $ogImage }}">
     {{- with site.Params.seo.ogImageWidth }}
   <meta property="og:image:width" content="{{ . }}">
@@ -51,6 +53,8 @@
   {{- with site.Params.seo.twitterCard }}
   <meta name="twitter:card" content="{{ . }}">
   {{- end }}
+  <meta name="twitter:title" content="{{ $pageTitle }}">
+  <meta name="twitter:description" content="{{ $description }}">
   {{- with site.Params.seo.twitterHandle }}
   <meta name="twitter:site" content="{{ . }}">
   {{- end }}
