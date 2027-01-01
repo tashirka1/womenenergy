@@ -37,7 +37,7 @@ hugo --gc --minify
 - `layouts/_default/single.html` — статьи, аудио, медитации, практики, аффирмации и подборки; FAQ из front matter выводится внизу страницы.
 - `layouts/tests/single.html` — интерактивные тесты: вопросы, результаты и скрытые до финала карточки офферов.
 - `layouts/courses/list.html` — витрина курсов из `data/offers.yaml` (офферы с `kind: course` или `kind: webinar`).
-- `layouts/partials/article-card.html`, `content-eyebrow.html`, `content-meta.html`, `offer-card.html` — переиспользуемые карточки и подписи.
+- `layouts/partials/article-card.html`, `content-eyebrow.html`, `content-meta.html`, `offer-card.html`, `seo-schema.html`, `breadcrumbs-*.html` — переиспользуемые карточки, подписи, JSON-LD и хлебные крошки.
 
 В `content/` уже есть каркас: индексы всех разделов, две аудиостраницы, медитация, практика, аффирмации, три статьи с FAQ и подборка книг. Тексты и офферы `demo-*` — заготовки для наполнения, а не финальный контент.
 
@@ -56,6 +56,28 @@ hugo --gc --minify
 У каждого результата есть `title`, `description` и `offers` со списком ID из `data/offers.yaml`. Hugo заранее рендерит карточки офферов для всех результатов и прячет их; после ответа JS показывает только карточки выбранного результата. Поэтому партнёрские ссылки остаются обычными HTML-ссылками с `rel="nofollow sponsored"` и `target="_blank"`.
 
 Сейчас в разделе три теста: «Уровень энергии», «Четыре стихии» и «Матрица энергии». Перед публикацией проверьте тексты, пороговые значения и привязку офферов.
+
+## Аффирмации
+
+Список фраз хранится во front matter страницы в поле `items`, а в тексте используется шорткод:
+
+```go-html-template
+{{< affirmations >}}
+```
+
+Шорткод выводит карточки с кнопками «Скопировать» и «Карточка для соцсетей». Скрипт `static/js/affirmations.js` копирует текст в буфер обмена (с fallback для старых браузеров) и рисует PNG 1080×1350 на Canvas: фон, ауры, знак бренда, фразу и домен сайта. Библиотек и серверных запросов нет, картинка скачивается как `prinyatie-sebya-1.png`.
+
+## Курсы и фильтры
+
+`/courses/` собирает офферы с `kind: course` или `kind: webinar`. Темы фильтров задаются в `content/courses/_index.md` полем `topics`; на карточки офферов темы попадают из `topics` в `data/offers.yaml`. Фильтрация клиентская, скрипт `static/js/courses.js` обновляет `aria-pressed`, счётчик и пустое состояние. При возврате через htmx-историю фильтры инициализируются заново.
+
+## SEO
+
+- `layouts/partials/seo-schema.html` собирает JSON-LD: `Organization`, `WebSite`, `Article`, `AudioObject`, `FAQPage`, `BreadcrumbList`, `ItemList`, `Quiz`, `CollectionPage` и `WebPage` по типу страницы.
+- Хлебные крошки выводятся в `baseof.html` для всех страниц, кроме главной, и строятся из того же partial, что и `BreadcrumbList`.
+- У статей блога с полем `faq` выводится видимый блок «Частые вопросы» и `FAQPage`.
+- `sitemap.xml` генерирует Hugo; `layouts/robots.txt` добавляет корректную строку `Sitemap` с учётом `baseURL`.
+- У аудиостраниц должны быть заполнены `audio`/`audio_url`, `audio_type`, `duration_iso`; у подборок с офферами — поле `offers`.
 
 ## Шорткоды
 
