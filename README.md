@@ -26,9 +26,9 @@ hugo --gc --minify
 
 1. Запушьте проект в репозиторий на GitHub (ветка `main`).
 2. В настройках репозитория: **Settings → Pages → Build and deployment → Source** выберите **GitHub Actions**.
-3. При каждом пуше в `main` workflow `.github/workflows/hugo.yaml` соберёт сайт и опубликует каталог `public/`.
+3. Сейчас workflow `.github/workflows/hugo.yaml` запускается вручную через **Actions → Deploy Hugo site to GitHub Pages → Run workflow** (`workflow_dispatch`). Push-триггер в `main` отключён; чтобы вернуть автодеплой, добавьте блок `push` обратно.
 
-`baseURL` для production-сборки определяется автоматически через `actions/configure-pages`, поэтому проект работает и по адресу `https://username.github.io/repository/`, и на кастомном домене. Для локальной production-сборки замените `baseURL` в `hugo.toml`.
+Production-домен — `https://topbeaty.ru/`. В CI `baseURL` подставляется автоматически через `actions/configure-pages`, поэтому проект работает и по адресу `https://username.github.io/repository/`, и на кастомном домене. В `hugo.toml` для локальных production-сборок указан `https://topbeaty.ru/`; при смене домена обновите его там же.
 
 ## Страницы и контент
 
@@ -78,6 +78,14 @@ hugo --gc --minify
 - У статей блога с полем `faq` выводится видимый блок «Частые вопросы» и `FAQPage`.
 - `sitemap.xml` генерирует Hugo; `layouts/robots.txt` добавляет корректную строку `Sitemap` с учётом `baseURL`.
 - У аудиостраниц должны быть заполнены `audio`/`audio_url`, `audio_type`, `duration_iso`; у подборок с офферами — поле `offers`.
+
+## Правовые страницы, 404 и OG
+
+- `/privacy/`, `/cookies/` и `/advertising/` — шаблоны юридических документов. Владелец и контактный email подставляются из `[params.legal]` в `hugo.toml`. Контактный email уже заполнен (`tashirka1@gmail.com`), владелец указан как редакция; перед публикацией укажите юрлицо/ИП и проверьте тексты у юриста.
+- `layouts/404.html` — брендированная страница «Страница не найдена» с `noindex, follow` и ссылками на главную, тесты и аудио.
+- `static/images/og-default.jpg` — OG-картинка 1200×630; мета-теги `og:image`, `og:image:alt` и `twitter:image` выводятся в `baseof.html`.
+- В workflow после сборки добавлена проверка: если в `/blog/` появится внешняя ссылка `<a href="http…">`, сборка завершится ошибкой.
+- Оставшиеся задачи и порядок запуска — в [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md).
 
 ## Шорткоды
 

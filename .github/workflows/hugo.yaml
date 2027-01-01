@@ -50,6 +50,14 @@ jobs:
           HUGO_ENVIRONMENT: production
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
+      - name: Check blog for external links
+        run: |
+          if grep -RInE '<a[^>]+href=(")?https?://' public/blog --include='*.html'; then
+            echo "::error::External links found in /blog/."
+            exit 1
+          fi
+          echo "Blog check passed: no external links."
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:

@@ -3,11 +3,11 @@
 #  Hugo Extended 0.174.0, статическая сборка без Node.js
 #
 #  В GitHub Actions baseURL подставляется автоматически
-#  из шага actions/configure-pages. Для локальной production-
-#  сборки замените адрес ниже на реальный домен.
+#  из шага actions/configure-pages. Ниже — production-домен
+#  для локальных сборок и предпросмотра.
 # ============================================================
 
-baseURL = "https://example.com/"
+baseURL = "https://topbeaty.ru/"
 locale = "ru-RU"
 defaultContentLanguage = "ru"
 defaultContentLanguageInSubdir = false
@@ -70,10 +70,10 @@ summaryLength = 30
   ogImageAlt = "Женская энергия — мантры, медитации и практики"
   # twitterHandle = ""
 
-# TODO(legal): перед публикацией укажите юрлицо/ИП и контактный email.
+# TODO(legal): перед публикацией укажите юрлицо/ИП, реквизиты и проверьте тексты документов у юриста.
 [params.legal]
   owner = "Редакция портала «Женская энергия»"
-  email = ""
+  email = "tashirka1@gmail.com"
 
 # Коды подтверждения владения сайтом в поисковых системах.
 [params.verification]
