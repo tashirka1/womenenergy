@@ -30,6 +30,18 @@ hugo --gc --minify
 
 `baseURL` для production-сборки определяется автоматически через `actions/configure-pages`, поэтому проект работает и по адресу `https://username.github.io/repository/`, и на кастомном домене. Для локальной production-сборки замените `baseURL` в `hugo.toml`.
 
+## Страницы и контент
+
+- `layouts/index.html` — главная: hero с «Мантрой дня», быстрый вход в тесты, сетка разделов и популярные статьи.
+- `layouts/_default/list.html` — списки разделов с карточками.
+- `layouts/_default/single.html` — статьи, аудио, медитации, практики, аффирмации и подборки; FAQ из front matter выводится внизу страницы.
+- `layouts/courses/list.html` — витрина курсов из `data/offers.yaml` (офферы с `kind: course` или `kind: webinar`).
+- `layouts/partials/article-card.html`, `content-eyebrow.html`, `content-meta.html`, `offer-card.html` — переиспользуемые карточки и подписи.
+
+В `content/` уже есть каркас: индексы всех разделов, две аудиостраницы, медитация, практика, аффирмации, три статьи с FAQ и подборка книг. Тексты и офферы `demo-*` — заготовки для наполнения, а не финальный контент.
+
+Демо-аудио лежит в `static/audio/demo-432-pad.wav` (32 секунды, мягкий пэд с настройкой A = 432 Гц). Это временная запись для проверки плеера; замените её полноценными мантрами и медитациями. В `content/tests/` пока только индекс раздела: движок интерактивных тестов — следующий этап.
+
 ## Шорткоды
 
 ### `audio` — запуск трека в сквозном плеере
@@ -71,7 +83,7 @@ audio: "/audio/adi-shakti.mp3"   # или audio_url: "https://cdn.example.com/..
 
 Карточка берётся из `data/offers.yaml` по ключу. Кнопка CTA всегда получает `rel="nofollow sponsored"` и `target="_blank"`. В разделах `/blog/` карточка запрещена: сборка выдаст ошибку, чтобы информационные статьи не содержали прямых партнёрских ссылок. Для блога используйте внутренние виджеты и ведите пользователя на `/guides/`.
 
-Обязательные поля оффера: `title`, `url`. Поля `partner`, `badge`, `subtitle`, `description`, `image`, `image_alt`, `cta`, `advertiser`, `erid`, `topics` — необязательные. Записи `demo-*` в `data/offers.yaml` являются демонстрационными: замените ссылки и тексты на реальные офферы.
+Обязательные поля оффера: `title`, `url`. Поля `kind`, `partner`, `badge`, `subtitle`, `description`, `image`, `image_alt`, `cta`, `advertiser`, `erid`, `topics` — необязательные. `kind: course` или `kind: webinar` выводит оффер в витрину `/courses/`; `book` и `product` используются в подборках. Записи `demo-*` в `data/offers.yaml` являются демонстрационными: замените ссылки и тексты на реальные офферы.
 
 ### `rsy` — контейнер под блок РСЯ
 

@@ -28,15 +28,6 @@
 {{- if and $valid $offer -}}
   {{- $title := $offer.title | default "" -}}
   {{- $url := $offer.url | default "" -}}
-  {{- $partner := $offer.partner | default "" -}}
-  {{- $badge := $offer.badge | default "" -}}
-  {{- $subtitle := $offer.subtitle | default "" -}}
-  {{- $description := $offer.description | default "" -}}
-  {{- $cta := $offer.cta | default "Подробнее" -}}
-  {{- $image := $offer.image | default "" -}}
-  {{- $imageAlt := $offer.image_alt | default $title -}}
-  {{- $advertiser := $offer.advertiser | default "" -}}
-  {{- $erid := $offer.erid | default "" -}}
 
   {{- if not $title -}}
     {{- errorf "shortcode offer: у оффера %q не заполнено поле title (%s)" $id .Page.RelPermalink -}}
@@ -45,44 +36,6 @@
   {{- else if not (or (hasPrefix $url "http://") (hasPrefix $url "https://")) -}}
     {{- errorf "shortcode offer: url оффера %q должен начинаться с http:// или https:// (%s)" $id .Page.RelPermalink -}}
   {{- else -}}
-    {{- if $image -}}
-      {{- $image = partial "resolve-url.html" (dict "value" $image) -}}
-    {{- end -}}
-<aside class="offer-card" aria-label="Рекламное предложение" data-offer-id="{{ $id }}">
-  {{- with $image }}
-  <div class="offer-card__media">
-    <img src="{{ . }}" alt="{{ $imageAlt }}" loading="lazy" decoding="async">
-  </div>
-  {{- end }}
-  <div class="offer-card__content">
-    {{- if or $badge $partner }}
-    <p class="offer-card__eyebrow">
-      {{- with $badge }}
-      <span class="badge">{{ . }}</span>
-      {{- end }}
-      {{- with $partner }}
-      <span class="offer-card__partner">{{ . }}</span>
-      {{- end }}
-    </p>
-    {{- end }}
-    <p class="offer-card__title">{{ $title }}</p>
-    {{- with $subtitle }}
-    <p class="offer-card__subtitle">{{ . }}</p>
-    {{- end }}
-    {{- with $description }}
-    <p class="offer-card__description">{{ . }}</p>
-    {{- end }}
-    <div class="offer-card__footer">
-      <a
-        class="button button--primary offer-card__cta"
-        href="{{ $url }}"
-        rel="nofollow sponsored"
-        target="_blank"
-        data-offer-id="{{ $id }}"
-      >{{ $cta }}</a>
-      <p class="offer-card__disclosure">Реклама{{ with $advertiser }}. {{ . }}{{ end }}{{ with $erid }}. Erid: {{ . }}{{ end }}</p>
-    </div>
-  </div>
-</aside>
+    {{ partial "offer-card.html" (dict "id" $id "offer" $offer) }}
   {{- end -}}
 {{- end -}}

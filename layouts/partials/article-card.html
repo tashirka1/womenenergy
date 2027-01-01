@@ -1,0 +1,15 @@
+{{- $page := .page -}}
+{{- $level := .level | default 2 -}}
+{{- if $page -}}
+<article class="card">
+  <p class="card__eyebrow">{{ partial "content-eyebrow.html" $page }}</p>
+  <h{{ $level }} class="card__title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h{{ $level }}>
+  {{- with $page.Description }}
+  <p class="card__text">{{ . }}</p>
+  {{- end }}
+  {{- $meta := partial "content-meta.html" $page -}}
+  {{- with $meta }}
+  <p class="card__meta">{{ . }}</p>
+  {{- end }}
+</article>
+{{- end -}}

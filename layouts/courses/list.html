@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- $courses := slice -}}
+{{- range $id, $offer := hugo.Data.offers -}}
+  {{- if and (in (slice "course" "webinar") ($offer.kind | default "")) $offer.title $offer.url -}}
+    {{- $courses = $courses | append (dict "id" $id "offer" $offer) -}}
+  {{- end -}}
+{{- end -}}
+
+<div class="container">
+  <header class="page-header">
+    <p class="eyebrow">{{ .Params.eyebrow | default "Обучение" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  {{- with .Content }}
+  <div class="prose page-intro">
+    {{ . }}
+  </div>
+  {{- end }}
+
+  {{- if $courses }}
+  <div class="card-grid offer-grid">
+    {{- range $courses }}
+      {{ partial "offer-card.html" . }}
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="empty-state">Программы скоро появятся.</p>
+  {{- end }}
+</div>
+{{ end }}

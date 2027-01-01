@@ -1,0 +1,70 @@
+{{ define "main" }}
+{{- $blogPages := where site.RegularPages "Section" "blog" -}}
+{{- $popular := where $blogPages "Params.popular" true -}}
+{{- $popular = $popular.ByDate.Reverse -}}
+{{- if not $popular -}}
+  {{- $popular = first 3 ($blogPages.ByDate.Reverse) -}}
+{{- end -}}
+
+<div class="container">
+  <section class="home-hero{{ if not .Content }} home-hero--single{{ end }}" aria-labelledby="home-title">
+    <div class="home-hero__content">
+      <p class="eyebrow">{{ .Params.hero_eyebrow | default "Пространство женской энергии" }}</p>
+      <h1 id="home-title">{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="lead home-hero__lead">{{ . }}</p>
+      {{- end }}
+      <div class="home-hero__actions">
+        <a class="button button--primary" href="{{ "tests/" | relURL }}">Пройти тест</a>
+        <a class="button button--ghost" href="{{ "audio/" | relURL }}">Слушать аудио</a>
+      </div>
+    </div>
+
+    {{- with .Content }}
+    <div class="home-hero__mantra prose">
+      {{ . }}
+    </div>
+    {{- end }}
+  </section>
+
+  <section class="home-block" aria-labelledby="home-sections-title">
+    <div class="home-block__head">
+      <div>
+        <p class="eyebrow">Навигация</p>
+        <h2 id="home-sections-title">Разделы</h2>
+      </div>
+    </div>
+
+    <div class="card-grid section-grid">
+      {{- range site.Sections.ByWeight }}
+      <article class="card">
+        <p class="card__eyebrow">{{ .Params.eyebrow | default "Раздел" }}</p>
+        <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{- with .Description }}
+        <p class="card__text">{{ . }}</p>
+        {{- end }}
+        <p class="card__meta">Перейти <span aria-hidden="true">→</span></p>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- with $popular }}
+  <section class="home-block" aria-labelledby="home-popular-title">
+    <div class="home-block__head">
+      <div>
+        <p class="eyebrow">Читать</p>
+        <h2 id="home-popular-title">Популярные статьи</h2>
+      </div>
+      <a class="home-block__link" href="{{ "blog/" | relURL }}">Все статьи <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="card-grid">
+      {{- range . }}
+        {{ partial "article-card.html" (dict "page" . "level" 3) }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

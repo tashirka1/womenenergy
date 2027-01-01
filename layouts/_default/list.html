@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="container">
+  <header class="page-header">
+    <p class="eyebrow">{{ .Params.eyebrow | default "Раздел" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  {{- with .Content }}
+  <div class="prose page-intro">
+    {{ . }}
+  </div>
+  {{- end }}
+
+  {{- $pages := .RegularPages -}}
+  {{- if $pages }}
+  <div class="card-grid">
+    {{- range $pages }}
+      {{ partial "article-card.html" (dict "page" . "level" 2) }}
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="empty-state">Материалы раздела скоро появятся.</p>
+  {{- end }}
+</div>
+{{ end }}

@@ -401,7 +401,7 @@ h4 {
     radial-gradient(46rem 32rem at 52% 105%, rgba(200, 138, 126, 0.1), transparent 75%);
 }
 
-.site.has-player {
+.site.has-player .site-footer {
   padding-bottom: var(--player-space);
 }
 
@@ -1434,7 +1434,192 @@ h4 {
 }
 
 /* ==========================================================================
-   14. Адаптивность и reduced motion
+   14. Главная, списки, статьи и FAQ
+   ========================================================================== */
+
+.home-hero {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+  margin-bottom: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.home-hero__content {
+  min-width: 0;
+  max-width: 42rem;
+}
+
+.home-hero .eyebrow {
+  margin-bottom: 0.9rem;
+}
+
+.home-hero h1 {
+  margin-bottom: 1.2rem;
+}
+
+.home-hero__lead {
+  max-width: 36rem;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.home-hero__mantra {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.home-hero__mantra > h2 {
+  margin-top: 0;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+}
+
+.home-hero__mantra > h2 + * {
+  margin-top: 0.75rem;
+}
+
+.home-block + .home-block {
+  margin-top: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.home-block__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.home-block__head h2 {
+  margin-top: 0.35rem;
+  font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+  line-height: 1.05;
+}
+
+.home-block__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-bottom: 0.2rem;
+  color: var(--color-gold-ink);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.home-block__link:hover {
+  color: var(--color-ink);
+  border-color: var(--color-gold);
+}
+
+.section-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+}
+
+.page-intro {
+  max-width: var(--reading);
+  margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+}
+
+.page-meta {
+  margin-top: 0.9rem;
+  color: var(--color-ink-soft);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.offer-grid {
+  align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.offer-grid .offer-card {
+  height: 100%;
+}
+
+.faq {
+  max-width: var(--reading);
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+}
+
+.faq > h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+  line-height: 1.08;
+}
+
+.faq__item {
+  border-top: 1px solid var(--color-line);
+}
+
+.faq__item:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.faq__item summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  color: var(--color-ink);
+  font-weight: 600;
+  line-height: 1.45;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  flex: 0 0 auto;
+  content: "+";
+  color: var(--color-gold-ink);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: transform 0.2s var(--ease-soft);
+}
+
+.faq__item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq__answer {
+  max-width: 68ch;
+  padding: 0 0 1rem;
+  color: var(--color-ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.faq__answer > * + * {
+  margin-top: 0.6em;
+}
+
+/* ==========================================================================
+   15. Адаптивность и reduced motion
    ========================================================================== */
 
 @media (min-width: 30rem) {
@@ -1454,6 +1639,10 @@ h4 {
 }
 
 @media (min-width: 64rem) {
+  .home-hero:not(.home-hero--single) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
+  }
+
   .site-header {
     position: sticky;
     top: 0;

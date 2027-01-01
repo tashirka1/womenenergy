@@ -1,0 +1,16 @@
+{{- $label := "" -}}
+{{- with .Params.eyebrow -}}
+  {{- $label = . -}}
+{{- else -}}
+  {{- with .Params.subtitle -}}
+    {{- $label = . -}}
+  {{- else -}}
+    {{- with .CurrentSection -}}
+      {{- $label = .Title -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $label -}}
+  {{- $label = "Материал" -}}
+{{- end -}}
+{{- return $label -}}

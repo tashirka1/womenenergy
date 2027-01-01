@@ -9,8 +9,10 @@
 #  url должен быть полной партнёрской ссылкой Admitad (http/https).
 #
 #  Необязательные поля:
-#    partner, badge, subtitle, description, image, image_alt,
+#    kind, partner, badge, subtitle, description, image, image_alt,
 #    cta, advertiser, erid, topics
+#
+#  kind = "course" или "webinar" попадает в витрину /courses/.
 #
 #  advertiser и erid выводятся в подписи «Реклама» и нужны для
 #  корректной маркировки. Не заполняйте их вымышленными данными.
@@ -20,6 +22,7 @@
 # ============================================================
 
 demo-litres-book:
+  kind: "book"
   partner: "ЛитРес"
   badge: "Книга"
   title: "Женская энергия: практикум (демо)"
@@ -34,6 +37,7 @@ demo-litres-book:
     - "женская энергия"
 
 demo-edtech-course:
+  kind: "course"
   partner: "Онлайн-школа"
   badge: "Курс"
   title: "Практикум по внутренней опоре (демо)"
@@ -48,6 +52,7 @@ demo-edtech-course:
     - "саморазвитие"
 
 demo-market-product:
+  kind: "product"
   partner: "Яндекс Маркет"
   badge: "Товар"
   title: "Набор для домашних практик (демо)"
