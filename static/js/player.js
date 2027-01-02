@@ -207,8 +207,8 @@
 
     navigator.mediaSession.metadata = new MediaMetadata({
       title: state.title,
-      artist: state.subtitle || 'Женская энергия',
-      album: 'Женская энергия'
+      artist: state.subtitle || 'FemFlow',
+      album: 'FemFlow'
     });
   }
 

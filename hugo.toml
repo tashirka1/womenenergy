@@ -1,5 +1,5 @@
 # ============================================================
-#  «Женская энергия» — конфигурация Hugo
+#  FemFlow — конфигурация Hugo
 #  Hugo Extended 0.174.0, статическая сборка без Node.js
 #
 #  В GitHub Actions baseURL подставляется автоматически
@@ -7,11 +7,11 @@
 #  для локальных сборок и предпросмотра.
 # ============================================================
 
-baseURL = "https://topbeaty.ru/"
+baseURL = "https://femflow.ru/"
 locale = "ru-RU"
 defaultContentLanguage = "ru"
 defaultContentLanguageInSubdir = false
-title = "Женская энергия"
+title = "FemFlow"
 timeZone = "Europe/Moscow"
 
 # --- URL и индексация ---
@@ -62,7 +62,7 @@ summaryLength = 30
 
 # --- Общие параметры сайта ---
 [params]
-  tagline = "Мантры · медитации · практики"
+  tagline = "Женская энергия"
   description = "Мантры, медитации, практики, аффирмации и тесты для раскрытия женской энергии, внутренней опоры и спокойствия."
   locale = "ru_RU"
 
@@ -74,12 +74,12 @@ summaryLength = 30
   ogImageType = "image/jpeg"
   ogImageWidth = 1200
   ogImageHeight = 630
-  ogImageAlt = "Женская энергия — мантры, медитации и практики"
+  ogImageAlt = "FemFlow — женская энергия, мантры, медитации и практики"
   # twitterHandle = "@yourusername"  # реальный X/Twitter-аккаунт для twitter:site
 
 # TODO(legal): перед публикацией укажите юрлицо/ИП, реквизиты и проверьте тексты документов у юриста.
 [params.legal]
-  owner = "Редакция портала «Женская энергия»"
+  owner = "Редакция портала FemFlow"
   email = "tashirka1@gmail.com"
 
 # Коды подтверждения владения сайтом в поисковых системах.

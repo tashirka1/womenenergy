@@ -20,8 +20,9 @@
 
 - [x] Автодеплой: workflow `.github/workflows/hugo.yaml` запускается на `push` в `main`, ручной запуск через `workflow_dispatch` сохранён.
 - [x] **Settings → Pages → Build and deployment → Source** переключено на **GitHub Actions** (подтверждено владельцем).
-- [x] Production-проверка `https://topbeaty.ru/`: главная, разделы и юридические страницы отвечают `200`; canonical — `https://topbeaty.ru/...`; `robots.txt` содержит `Sitemap: https://topbeaty.ru/sitemap.xml`; `sitemap.xml` валиден и использует production-домен; несуществующий адрес отдаёт `404` с кастомной страницей и `noindex, follow`; `https://tashirka1.github.io/womenenergy/` редиректит на `https://topbeaty.ru/` (301). `baseURL` в CI подставляется через `actions/configure-pages`.
-- [ ] Настроить `www`-поддомен: сейчас `www.topbeaty.ru` указывает на сторонний IP `5.101.152.161` (не GitHub Pages), отдаёт старую страницу по HTTP и не отвечает по HTTPS. Нужно добавить CNAME `www` → `tashirka1.github.io` (и убрать старую A-запись), после чего GitHub Pages сможет перенаправлять `www` на `https://topbeaty.ru/`.
+- [x] Проверка прежнего домена `topbeaty.ru` до переезда: главная, разделы и юридические страницы отвечали `200`; canonical, `sitemap.xml`, `robots.txt`, 404 и редирект с `https://tashirka1.github.io/womenenergy/` (301) были в порядке.
+- [ ] Настроить DNS и HTTPS для `femflow.ru`: A-записи `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` → CNAME `tashirka1.github.io`. После появления DNS дождаться сертификата и включить HTTPS в GitHub Pages. Сейчас `femflow.ru` не отвечает (502 / HTTPS недоступен), а `topbeaty.ru` отдаёт 404.
+- [ ] После настройки DNS проверить production на `https://femflow.ru/`: canonical, sitemap, robots, 404, редирект с `tashirka1.github.io/womenenergy/`, `www` и HTTPS.
 - [x] Партнёрские ссылки: в собранном HTML все CTA-ссылки офферов имеют `rel="nofollow sponsored"` и `target="_blank"`; внешние ссылки в `/blog/` отсутствуют (проверка в CI). Содержимое ссылок нужно перепроверить после замены демо-офферов.
 - [x] Контактный email для юридических страниц заполнен в `[params.legal]` (`tashirka1@gmail.com`).
 - [x] Подключена «Яндекс Метрика» (`116851889`) с Вебвизором и картой кликов; добавлены htmx-хиты, обновлены `/privacy/` и `/cookies/`.
@@ -33,4 +34,4 @@
 - [ ] Уточнить в `[params.legal]` владельца сайта (юрлицо/ИП, при необходимости ИНН/ОГРН) и проверить политику конфиденциальности, cookies, необходимость cookie-баннера/согласия под Метрику и правила маркировки рекламы у юриста.
 - [ ] Наполнить разделы реальным контентом и проверить тексты; сейчас это демонстрационные заготовки.
 - [ ] После подключения РСЯ: добавить загрузчик `https://yandex.ru/ads/system/context.js`, модуль инициализации блоков и повторный рендер после htmx-переходов. Вернуть рекламные позиции: после второго абзаца статьи, у плеера, перед результатом/между вопросами теста. При необходимости добавить `ads.txt`.
-- [ ] После деплоя обновить кеш соцпревью для `https://topbeaty.ru/`: Telegram (`@WebpageBot`), VK/OK/WhatsApp, Facebook Sharing Debugger, X Card Validator — и убедиться, что превью показывается с картинкой.
+- [ ] После деплоя обновить кеш соцпревью для `https://femflow.ru/`: Telegram (`@WebpageBot`), VK/OK/WhatsApp, Facebook Sharing Debugger, X Card Validator — и убедиться, что превью показывается с картинкой.

@@ -1,5 +1,5 @@
 {{- $legal := site.Params.legal | default dict -}}
-{{- $owner := $legal.owner | default "Редакция портала «Женская энергия»" -}}
+{{- $owner := $legal.owner | default "Редакция портала FemFlow" -}}
 <p class="legal-contact">
   Владелец сайта: {{ $owner }}.
   {{- with $legal.email }}

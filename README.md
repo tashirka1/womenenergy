@@ -1,4 +1,4 @@
-# Женская энергия
+# FemFlow — женская энергия
 
 Статический контентно-интерактивный портал на Hugo Extended без Node.js и npm.
 
@@ -28,7 +28,7 @@ hugo --gc --minify
 2. В настройках репозитория: **Settings → Pages → Build and deployment → Source** выберите **GitHub Actions**.
 3. Workflow `.github/workflows/hugo.yaml` деплоит сайт при каждом пуше в `main` и доступен для ручного запуска через **Actions → Deploy Hugo site to GitHub Pages → Run workflow** (`workflow_dispatch`).
 
-Production-домен — `https://topbeaty.ru/`. В CI `baseURL` подставляется автоматически через `actions/configure-pages`, поэтому проект работает и по адресу `https://username.github.io/repository/`, и на кастомном домене. В `hugo.toml` для локальных production-сборок указан `https://topbeaty.ru/`; при смене домена обновите его там же.
+Production-домен — `https://femflow.ru/`. В CI `baseURL` подставляется автоматически через `actions/configure-pages`, поэтому проект работает и по адресу `https://username.github.io/repository/`, и на кастомном домене. В `hugo.toml` для локальных production-сборок указан `https://femflow.ru/`; при смене домена обновите его там же. Если DNS ещё не настроен, сайт будет недоступен до добавления A-записей GitHub Pages и CNAME для `www`.
 
 ## Страницы и контент
 

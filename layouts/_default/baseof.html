@@ -8,6 +8,9 @@
   {{- $pageTitle = printf "Страница не найдена — %s" $siteTitle -}}
 {{- else if .Params.seoTitle -}}
   {{- $pageTitle = .Params.seoTitle -}}
+  {{- if not (in $pageTitle $siteTitle) -}}
+    {{- $pageTitle = printf "%s — %s" $pageTitle $siteTitle -}}
+  {{- end -}}
 {{- else -}}
   {{- $pageTitle = printf "%s — %s" $pageTitle $siteTitle -}}
 {{- end -}}
@@ -143,6 +146,9 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p class="site-footer__brand">{{ $siteTitle }}</p>
+      {{- with site.Params.tagline }}
+      <p class="site-footer__tagline">{{ . }}</p>
+      {{- end }}
       <p class="site-footer__copy">© {{ now.Year }} {{ $siteTitle }}. Все права защищены.</p>
       <p class="site-footer__note">Материалы сайта носят информационный характер и не заменяют консультацию специалиста.</p>
       <nav class="site-footer__nav" aria-label="Правовая информация">
