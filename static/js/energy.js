@@ -177,7 +177,6 @@
     const dailyTaglineEl = root.querySelector('[data-energy-daily-tagline]');
     const dailyLink = root.querySelector('[data-energy-daily-link]');
     const randomButton = root.querySelector('[data-energy-random]');
-    const matkaLink = root.querySelector('[data-energy-matka-link]');
 
     function setMode(mode) {
       modeButtons.forEach(function (button) {
@@ -218,10 +217,6 @@
     if (rawHash) {
       try {
         const decoded = decodeURIComponent(rawHash);
-        if (decoded === 'dyhanie-matkoy' && matkaLink) {
-          window.location.replace(matkaLink.href);
-          return;
-        }
         const legacyVibe = findVibe(vibes, decoded);
         if (legacyVibe && legacyVibe.url) window.location.replace(legacyVibe.url);
       } catch (error) {

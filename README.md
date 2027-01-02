@@ -79,7 +79,7 @@ Production-домен — `https://femflow.ru/`. В CI `baseURL` подстав�
 
 У каждого вайбика есть полноценная страница `/energy/<id>/` (например, `/energy/na-nule/`): карточки хаба ведут на неё, а режимы «Вайб дня» и «Случайно» открывают соответствующую страницу. Старые ссылки вида `/energy/#na-nule` перенаправляются на новый адрес. Страницы вайбиков лежат в `content/energy/`, получают уникальные title/description, хлебные крошки и попадают в sitemap.
 
-«Дыхание маткой» вынесено из списка вайбиков в отдельную страницу `/dyhanie-matkoy/` ([content/dyhanie-matkoy.md](content/dyhanie-matkoy.md)). У неё свой шаблон, яркий дизайн, бегущая строка, сертификат подышавшей и короткая справка про третье лёгкое. Старые адреса `/energy/dyhanie-matkoy/` и `/energy/#dyhanie-matkoy` ведут на новый URL.
+«Дыхание маткой» вынесено из списка вайбиков в отдельную страницу `/dyhanie-matkoy/` ([content/dyhanie-matkoy.md](content/dyhanie-matkoy.md)). У неё свой шаблон, яркий дизайн, бегущая строка, сертификат подышавшей и короткая справка про третье лёгкое. Старый адрес `/energy/dyhanie-matkoy/` ведёт на новый URL. На странице `/energy/` ссылки на неё нет.
 
 Скрипт `static/js/energy.js` работает без библиотек и сервера: таймер на 3 минуты с паузой, анимация дыхания (отключается при `prefers-reduced-motion`), фоновая музыка, результат и повтор. Инициализация происходит и после htmx-переходов, страница возвращается в состояние «Начать» при возврате через историю.
 
@@ -104,7 +104,7 @@ Production-домен — `https://femflow.ru/`. В CI `baseURL` подстав�
 
 ## Аналитика
 
-Подключена «Яндекс Метрика» с ID `116851889`. ID хранится в `[params.analytics] yandexMetrika` в `hugo.toml`, код счётчика — в `layouts/partials/metrika.html`, noscript-пиксель — в `layouts/partials/metrika-noscript.html`. Если ID пустой, оба partial ничего не выводят.
+Подключена «Яндекс Метрика» с ID `116878510`. ID хранится в `[params.analytics] yandexMetrika` в `hugo.toml`, код счётчика — в `layouts/partials/metrika.html`, noscript-пиксель — в `layouts/partials/metrika-noscript.html`. Если ID пустой, оба partial ничего не выводят.
 
 Включены `webvisor` и `clickmap`, а для htmx-переходов после `htmx:afterSettle` отправляется `ym(..., 'hit', ...)`, чтобы смена страниц без перезагрузки тоже попадала в статистику. Блок интерактивных тестов помечен `ym-hide-content` и `ym-disable-clickmap`, а поля тестов — `ym-disable-keys`: ответы и дата рождения не должны попадать в Вебвизор и карту кликов. Тексты `/privacy/` и `/cookies/` обновлены под Метрику; перед публикацией их всё ещё стоит проверить у юриста.
 
