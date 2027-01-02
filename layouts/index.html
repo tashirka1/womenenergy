@@ -15,7 +15,7 @@
   <section class="home-hero{{ if not .Content }} home-hero--single{{ end }}" aria-labelledby="home-title">
     <div class="home-hero__content">
       <p class="eyebrow">{{ .Params.hero_eyebrow | default "Пространство женской энергии" }}</p>
-      <h1 id="home-title">{{ .Title }}</h1>
+      <h1 id="home-title">{{ .Params.hero_title | default .Title }}</h1>
       {{- with .Description }}
       <p class="lead home-hero__lead">{{ . }}</p>
       {{- end }}

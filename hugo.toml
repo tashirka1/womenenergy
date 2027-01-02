@@ -89,7 +89,7 @@ summaryLength = 30
 
 # Аналитика: Яндекс Метрика.
 [params.analytics]
-  yandexMetrika = 116851889
+  yandexMetrika = 116878510
 
 # --- Главное меню ---
 [[menus.main]]
