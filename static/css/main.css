@@ -115,14 +115,14 @@
   --color-surface: #f3ece4;
   --color-surface-alt: #fffcf7;
   --color-ink: #2c2523;
-  --color-ink-soft: #65544e;
-  --color-ink-faint: #6b5a54;
+  --color-ink-soft: #564640;
+  --color-ink-faint: #5c4b45;
   --color-rose: #c88a7e;
   --color-rose-soft: #e8cbc4;
-  --color-rose-ink: #8c5349;
+  --color-rose-ink: #6f3d35;
   --color-gold: #c5a059;
   --color-gold-soft: #e7d5b1;
-  --color-gold-ink: #7a5e2c;
+  --color-gold-ink: #63491f;
   --color-line: rgba(44, 37, 35, 0.12);
   --color-line-strong: rgba(44, 37, 35, 0.2);
 
@@ -690,7 +690,7 @@ h4 {
 .site-footer__note {
   max-width: 48ch;
   margin-inline: auto;
-  color: rgba(250, 247, 242, 0.58);
+  color: rgba(250, 247, 242, 0.7);
   font-size: 0.75rem;
   line-height: 1.6;
 }
