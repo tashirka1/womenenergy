@@ -10,15 +10,12 @@
     return nav || toggle.parentElement.querySelector('[data-nav]');
   }
 
-  function setOpen(toggle, nav, open) {
+  function setOpen(toggle, open) {
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Меню');
-    nav.hidden = !open;
   }
 
   function initNavs() {
-    const isDesktop = desktopQuery.matches;
-
     document.querySelectorAll('[data-nav-toggle]').forEach(function (toggle) {
       if (initialized.has(toggle)) return;
 
@@ -26,25 +23,21 @@
       if (!nav) return;
 
       initialized.add(toggle);
-      setOpen(toggle, nav, false);
-      if (isDesktop) nav.hidden = false;
+      setOpen(toggle, false);
 
       toggle.addEventListener('click', function () {
-        setOpen(toggle, nav, nav.hidden);
+        setOpen(toggle, toggle.getAttribute('aria-expanded') !== 'true');
       });
 
       nav.addEventListener('click', function (event) {
-        if (event.target.closest('a')) setOpen(toggle, nav, false);
+        if (event.target.closest('a')) setOpen(toggle, false);
       });
     });
   }
 
-  desktopQuery.addEventListener('change', function (event) {
+  desktopQuery.addEventListener('change', function () {
     document.querySelectorAll('[data-nav-toggle]').forEach(function (toggle) {
-      const nav = getNav(toggle);
-      if (!nav) return;
-      setOpen(toggle, nav, false);
-      if (event.matches) nav.hidden = false;
+      setOpen(toggle, false);
     });
   });
 
@@ -55,7 +48,7 @@
     const nav = getNav(toggle);
     if (toggle.contains(event.target) || (nav && nav.contains(event.target))) return;
 
-    setOpen(toggle, nav, false);
+    setOpen(toggle, false);
   });
 
   document.addEventListener('keydown', function (event) {
@@ -64,10 +57,7 @@
     const toggle = document.querySelector('[data-nav-toggle][aria-expanded="true"]');
     if (!toggle) return;
 
-    const nav = getNav(toggle);
-    if (!nav) return;
-
-    setOpen(toggle, nav, false);
+    setOpen(toggle, false);
     toggle.focus();
   });
 

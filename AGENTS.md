@@ -86,7 +86,7 @@ public/                      Артефакт сборки — не редакт
 
 ## Команды сборки и верификации (Verification Loop)
 ```bash
-hugo server -D          # локальный dev-сервер с черновиками
+make dev                # локальный dev-сервер с черновиками (hugo server -D)
 make build              # production-сборка в public/
 make check              # сборка + проверка блога (как в CI) — обязательно после изменений
 make check-blog         # только проверка внешних ссылок в public/blog

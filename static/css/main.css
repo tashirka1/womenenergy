@@ -577,6 +577,7 @@ h4 {
 }
 
 .site-nav {
+  display: none;
   position: absolute;
   top: 100%;
   right: 0;
@@ -588,11 +589,8 @@ h4 {
   box-shadow: 0 18px 32px rgba(74, 50, 43, 0.14);
 }
 
-.site-nav[hidden] {
-  display: none;
-}
-
-.site-nav:not([hidden]) {
+.site-nav__toggle[aria-expanded="true"] + .site-nav {
+  display: block;
   animation: site-nav-in 0.18s ease-out;
 }
 
@@ -3615,8 +3613,7 @@ body.has-player .cookie-banner {
     display: none;
   }
 
-  .site-nav,
-  .site-nav[hidden] {
+  .site-nav {
     position: static;
     display: block;
     width: auto;

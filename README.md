@@ -13,7 +13,7 @@
 ## Локальный запуск
 
 ```bash
-hugo server -D
+make dev   # то же, что hugo server -D
 ```
 
 Production-сборка:

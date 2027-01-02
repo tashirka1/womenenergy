@@ -127,7 +127,7 @@
       >
         <span class="site-nav__toggle-icon" aria-hidden="true"></span>
       </button>
-      <nav class="site-nav" id="site-nav-list" data-nav aria-label="Основная навигация" hidden>
+      <nav class="site-nav" id="site-nav-list" data-nav aria-label="Основная навигация">
         <ul class="site-nav__list" role="list">
           {{- range site.Menus.main }}
             {{- $itemURL := .URL | relURL -}}

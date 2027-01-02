@@ -1,7 +1,10 @@
 HUGO ?= hugo
 HUGO_FLAGS ?=
 
-.PHONY: build check check-blog
+.PHONY: dev build check check-blog
+
+dev:
+	$(HUGO) server -D $(HUGO_FLAGS)
 
 build:
 	$(HUGO) --gc --minify $(HUGO_FLAGS)
