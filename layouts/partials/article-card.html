@@ -1,15 +1,33 @@
 {{- $page := .page -}}
 {{- $level := .level | default 2 -}}
+{{- $featured := .featured | default false -}}
 {{- if $page -}}
-<article class="card">
-  <p class="card__eyebrow">{{ partial "content-eyebrow.html" $page }}</p>
-  <h{{ $level }} class="card__title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h{{ $level }}>
-  {{- with $page.Description }}
-  <p class="card__text">{{ . }}</p>
-  {{- end }}
-  {{- $meta := partial "content-meta.html" $page -}}
-  {{- with $meta }}
-  <p class="card__meta">{{ . }}</p>
-  {{- end }}
+{{- $section := $page.Section -}}
+{{- $marks := dict
+  "blog" "✎"
+  "audio" "♪"
+  "meditations" "☾"
+  "practices" "✿"
+  "affirmations" "✧"
+  "guides" "❖"
+  "tests" "✦"
+  "energy" "✺"
+-}}
+{{- $mark := index $marks $section | default "✦" -}}
+<article class="card card--article card--{{ $section }}{{ if $featured }} card--featured{{ end }}">
+  <div class="card__cover" aria-hidden="true">
+    <span class="card__cover-mark">{{ $mark }}</span>
+  </div>
+  <div class="card__body">
+    <p class="card__eyebrow">{{ partial "content-eyebrow.html" $page }}</p>
+    <h{{ $level }} class="card__title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h{{ $level }}>
+    {{- with $page.Description }}
+    <p class="card__text">{{ . }}</p>
+    {{- end }}
+    {{- $meta := partial "content-meta.html" $page -}}
+    {{- with $meta }}
+    <p class="card__meta">{{ . }}</p>
+    {{- end }}
+  </div>
 </article>
 {{- end -}}

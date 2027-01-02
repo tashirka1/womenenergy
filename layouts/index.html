@@ -1,9 +1,24 @@
 {{ define "main" }}
+{{- $energyPage := site.GetPage "/energy" -}}
+{{- $vibes := slice -}}
+{{- with $energyPage -}}
+  {{- $vibes = partial "energy-vibes.html" . -}}
+{{- end -}}
+{{- $tests := where site.RegularPages "Section" "tests" -}}
+{{- $tests = $tests.ByWeight -}}
 {{- $blogPages := where site.RegularPages "Section" "blog" -}}
 {{- $popular := where $blogPages "Params.popular" true -}}
 {{- $popular = $popular.ByDate.Reverse -}}
 {{- if not $popular -}}
   {{- $popular = first 3 ($blogPages.ByDate.Reverse) -}}
+{{- end -}}
+{{- $featured := false -}}
+{{- $moreArticles := slice -}}
+{{- if $popular -}}
+  {{- $featured = index $popular 0 -}}
+  {{- if gt (len $popular) 1 -}}
+    {{- $moreArticles = after 1 $popular -}}
+  {{- end -}}
 {{- end -}}
 {{- $testPage := site.GetPage (printf "/tests/%s" (.Params.featured_test | default "uroven-energii")) -}}
 {{- $testURL := "tests/" | relURL -}}
@@ -11,8 +26,8 @@
   {{- $testURL = .RelPermalink -}}
 {{- end -}}
 
-<div class="container">
-  <section class="home-hero{{ if not .Content }} home-hero--single{{ end }}" aria-labelledby="home-title">
+<div class="container home-page">
+  <section class="home-hero home-hero--ritual" aria-labelledby="home-title">
     <div class="home-hero__content">
       <p class="eyebrow">{{ .Params.hero_eyebrow | default "Пространство женской энергии" }}</p>
       <h1 id="home-title">{{ .Params.hero_title | default .Title }}</h1>
@@ -20,17 +35,99 @@
       <p class="lead home-hero__lead">{{ . }}</p>
       {{- end }}
       <div class="home-hero__actions">
-        <a class="button button--primary" href="{{ $testURL }}">Пройти тест</a>
-        <a class="button button--ghost" href="{{ "audio/" | relURL }}">Слушать аудио</a>
+        <a class="button button--primary" href="{{ "energy/" | relURL }}">3 минуты для себя</a>
+        <a class="button button--ghost" href="{{ $testURL }}">Пройти тест</a>
       </div>
+      <p class="home-hero__note">Без регистрации · без давления · в своём темпе</p>
     </div>
 
-    {{- with .Content }}
-    <div class="home-hero__mantra prose">
-      {{ . }}
+    <div class="home-hero__art" aria-hidden="true">
+      <div class="home-orb">
+        <span class="home-orb__ring"></span>
+        <span class="home-orb__ring home-orb__ring--two"></span>
+        <span class="home-orb__core"><strong>3</strong><small>минуты</small></span>
+      </div>
+      <span class="home-sticker home-sticker--top">выдох длиннее</span>
+      <span class="home-sticker home-sticker--bottom">только для себя</span>
+      <span class="home-spark home-spark--one">✦</span>
+      <span class="home-spark home-spark--two">✧</span>
     </div>
-    {{- end }}
   </section>
+
+  {{- with $vibes }}
+  <section class="home-block home-moods" aria-labelledby="home-moods-title">
+    <div class="home-block__head">
+      <div>
+        <p class="eyebrow">Вайб-зарядка</p>
+        <h2 id="home-moods-title">С чего ты сейчас?</h2>
+      </div>
+      <a class="home-block__link" href="{{ "energy/" | relURL }}">Все вайбики <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="energy-vibes home-moods__grid">
+      {{- range first 6 . }}
+      <a class="energy-vibe energy-accent--{{ .accent }}" href="{{ .url }}">
+        <span class="energy-vibe__emoji" aria-hidden="true">{{ .emoji }}</span>
+        <span class="energy-vibe__title">{{ .title }}</span>
+        <span class="energy-vibe__tagline">{{ .tagline }}</span>
+        <span class="energy-vibe__meta">3 минуты <span aria-hidden="true">→</span></span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="home-block home-ritual" aria-label="Ритуал и тесты">
+    <div class="home-ritual__mantra">
+      {{- with .Content }}
+      <div class="home-mantra prose">
+        {{ . }}
+      </div>
+      {{- end }}
+    </div>
+
+    <div class="home-ritual__side">
+      <div class="home-tests">
+        <div class="home-tests__head">
+          <div>
+            <p class="eyebrow">Самопознание</p>
+            <h2>Короткие тесты</h2>
+          </div>
+          <a class="home-block__link" href="{{ "tests/" | relURL }}">Все <span aria-hidden="true">→</span></a>
+        </div>
+        <ol class="home-tests__list" role="list">
+          {{- range first 3 $tests }}
+          <li>
+            <a class="home-test-link" href="{{ .RelPermalink }}">
+              <span class="home-test-link__title">{{ .Title }}</span>
+              <span class="home-test-link__text">{{ .Description }}</span>
+              <span class="home-test-link__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          {{- end }}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  {{- with $featured }}
+  <section class="home-block home-journal" aria-labelledby="home-popular-title">
+    <div class="home-block__head">
+      <div>
+        <p class="eyebrow">Журнал</p>
+        <h2 id="home-popular-title">Читать сегодня</h2>
+      </div>
+      <a class="home-block__link" href="{{ "blog/" | relURL }}">Все статьи <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="home-journal__grid">
+      {{ partial "article-card.html" (dict "page" . "level" 3 "featured" true) }}
+      {{- range $moreArticles }}
+        {{ partial "article-card.html" (dict "page" . "level" 3) }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
 
   <section class="home-block" aria-labelledby="home-sections-title">
     <div class="home-block__head">
@@ -42,7 +139,7 @@
 
     <div class="card-grid section-grid">
       {{- range site.Sections.ByWeight }}
-      <article class="card">
+      <article class="card card--section">
         <p class="card__eyebrow">{{ .Params.eyebrow | default "Раздел" }}</p>
         <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
         {{- with .Description }}
@@ -53,23 +150,5 @@
       {{- end }}
     </div>
   </section>
-
-  {{- with $popular }}
-  <section class="home-block" aria-labelledby="home-popular-title">
-    <div class="home-block__head">
-      <div>
-        <p class="eyebrow">Читать</p>
-        <h2 id="home-popular-title">Популярные статьи</h2>
-      </div>
-      <a class="home-block__link" href="{{ "blog/" | relURL }}">Все статьи <span aria-hidden="true">→</span></a>
-    </div>
-
-    <div class="card-grid">
-      {{- range . }}
-        {{ partial "article-card.html" (dict "page" . "level" 3) }}
-      {{- end }}
-    </div>
-  </section>
-  {{- end }}
 </div>
 {{ end }}

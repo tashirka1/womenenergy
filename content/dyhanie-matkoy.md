@@ -3,6 +3,10 @@ title: "Дыши маткой"
 seoTitle: "Дыши маткой — дыхательная практика на 3 минуты"
 description: "Третье лёгкое, сквозное дыхание и три минуты, чтобы подышать маткой. Дыхательная практика с тихой музыкой и сертификатом подышавшей."
 type: "matkoy"
+robots: "noindex, follow"
+build:
+  render: always
+  list: never
 aliases:
   - "/energy/dyhanie-matkoy/"
 vibe:

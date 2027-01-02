@@ -126,6 +126,16 @@
   --color-line: rgba(44, 37, 35, 0.12);
   --color-line-strong: rgba(44, 37, 35, 0.2);
 
+  --energy-cream: #fff7e8;
+  --energy-butter: #ffe58f;
+  --energy-lilac: #d9caff;
+  --energy-coral: #ffb09c;
+  --energy-rose: #ffc6d3;
+  --energy-mint: #c7f0dd;
+  --energy-sky: #c9e6ff;
+  --energy-lemon: #fff2a8;
+  --energy-peach: #ffd0b1;
+
   --shadow-soft: 0 26px 70px rgba(74, 52, 43, 0.1);
   --shadow-card: 0 14px 38px rgba(74, 52, 43, 0.08);
 
@@ -990,6 +1000,105 @@ h4 {
   color: var(--color-ink-faint);
   font-size: 0.72rem;
   letter-spacing: 0.02em;
+}
+
+/* Карточки материалов с условной обложкой-аурой. */
+.card--article {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card__cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 5.75rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-line);
+  background:
+    radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.85), transparent 42%),
+    radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.55), transparent 36%),
+    linear-gradient(135deg, var(--card-cover-a, #f3e2d8), var(--card-cover-b, #e8d2c8));
+}
+
+.card__cover::before,
+.card__cover::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(44, 37, 35, 0.14);
+  border-radius: 50%;
+}
+
+.card__cover::before {
+  width: 8rem;
+  height: 8rem;
+  top: -3.5rem;
+  right: -2.5rem;
+}
+
+.card__cover::after {
+  width: 4.5rem;
+  height: 4.5rem;
+  bottom: -2rem;
+  left: 1.25rem;
+}
+
+.card__cover-mark {
+  position: relative;
+  z-index: 1;
+  color: rgba(44, 37, 35, 0.55);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.card--blog { --card-cover-a: #f2d8cf; --card-cover-b: #dfb9ae; }
+.card--audio { --card-cover-a: #f3e1bb; --card-cover-b: #d9bf8e; }
+.card--meditations { --card-cover-a: #d9d0f2; --card-cover-b: #b7c9e8; }
+.card--practices { --card-cover-a: #cfe9da; --card-cover-b: #a9d5c3; }
+.card--affirmations { --card-cover-a: #f1cfd8; --card-cover-b: #e3b0c0; }
+.card--guides { --card-cover-a: #f0e3b9; --card-cover-b: #dcc98f; }
+.card--tests { --card-cover-a: #f3d3bd; --card-cover-b: #e2b49b; }
+.card--energy { --card-cover-a: #f6e6a6; --card-cover-b: #f0cfa0; }
+
+.card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: clamp(1.15rem, 2.5vw, 1.55rem);
+}
+
+.card--featured .card__cover {
+  min-height: 11rem;
+}
+
+.card--featured .card__cover-mark {
+  font-size: 3rem;
+}
+
+.card--featured .card__title {
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+}
+
+@media (min-width: 56rem) {
+  .card--featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .card--featured .card__cover {
+    flex: 0 0 38%;
+    min-height: 100%;
+    border-right: 1px solid var(--color-line);
+    border-bottom: 0;
+  }
+
+  .card--featured .card__body {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    justify-content: center;
+  }
 }
 
 /* ==========================================================================
@@ -2102,15 +2211,6 @@ h4 {
    ========================================================================== */
 
 .energy-page {
-  --energy-cream: #fff7e8;
-  --energy-butter: #ffe58f;
-  --energy-lilac: #d9caff;
-  --energy-coral: #ffb09c;
-  --energy-rose: #ffc6d3;
-  --energy-mint: #c7f0dd;
-  --energy-sky: #c9e6ff;
-  --energy-lemon: #fff2a8;
-  --energy-peach: #ffd0b1;
   --energy-line: rgba(44, 37, 35, 0.16);
   padding-bottom: clamp(2.5rem, 6vw, 4rem);
 }
@@ -2964,6 +3064,378 @@ h4 {
     animation: none;
     transform: none;
   }
+}
+
+/* ==========================================================================
+   20b. Новая главная: ритуал, вайбики, журнал
+   ========================================================================== */
+
+.home-page {
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.home-hero--ritual {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border: 1px solid var(--color-line);
+  border-radius: clamp(1.5rem, 3vw, 2rem);
+  background:
+    radial-gradient(28rem 24rem at 88% 18%, rgba(255, 229, 143, 0.55), transparent 70%),
+    radial-gradient(24rem 20rem at 8% 94%, rgba(255, 198, 211, 0.5), transparent 72%),
+    linear-gradient(150deg, rgba(255, 252, 247, 0.96), rgba(243, 236, 228, 0.9));
+  box-shadow: var(--shadow-soft);
+}
+
+.home-hero--ritual h1 {
+  max-width: 12ch;
+}
+
+.home-hero__note {
+  margin-top: 1rem;
+  color: var(--color-ink-faint);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-hero__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 17rem;
+}
+
+.home-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(11rem, 28vw, 16rem);
+  aspect-ratio: 1;
+}
+
+.home-orb__ring {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(44, 37, 35, 0.24);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9), transparent 45%),
+    linear-gradient(140deg, var(--energy-butter), var(--energy-rose) 55%, var(--energy-lilac));
+  box-shadow: 8px 10px 0 rgba(44, 37, 35, 0.1);
+  animation: home-breathe 7s var(--ease-soft) infinite alternate;
+}
+
+.home-orb__ring--two {
+  inset: 12%;
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+
+.home-orb__core {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  color: var(--color-ink);
+}
+
+.home-orb__core strong {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 8vw, 4.8rem);
+  font-weight: 600;
+  line-height: 0.9;
+}
+
+.home-orb__core small {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@keyframes home-breathe {
+  from { transform: scale(0.94); }
+  to { transform: scale(1.04); }
+}
+
+.home-sticker {
+  position: absolute;
+  padding: 0.45rem 0.7rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 0.75rem;
+  box-shadow: 3px 4px 0 rgba(44, 37, 35, 0.14);
+  font-size: 0.64rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.home-sticker--top {
+  top: 0.5rem;
+  right: 0;
+  background: var(--energy-butter);
+  transform: rotate(3deg);
+}
+
+.home-sticker--bottom {
+  bottom: 0.75rem;
+  left: 0;
+  background: var(--energy-mint);
+  transform: rotate(-3deg);
+}
+
+.home-spark {
+  position: absolute;
+  color: var(--color-gold-ink);
+  font-size: 1.4rem;
+}
+
+.home-spark--one { top: 22%; left: 10%; }
+.home-spark--two { bottom: 24%; right: 8%; font-size: 1rem; }
+
+.home-moods__grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.home-ritual {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.home-mantra {
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--radius-lg);
+  color: var(--color-bg);
+  background:
+    radial-gradient(22rem 18rem at 90% 10%, rgba(197, 160, 89, 0.28), transparent 70%),
+    linear-gradient(150deg, #2c2523, #4a3934);
+  box-shadow: var(--shadow-card);
+}
+
+.home-mantra > h2 {
+  margin: 0 0 1rem;
+  color: var(--color-bg);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.home-mantra p {
+  color: rgba(250, 247, 242, 0.84);
+}
+
+.home-mantra a:not(.button) {
+  color: var(--energy-butter);
+}
+
+.home-ritual__side {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  align-content: start;
+}
+
+.home-tests {
+  padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--color-surface-alt), var(--color-surface));
+  box-shadow: var(--shadow-card);
+}
+
+.home-tests__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.home-tests__head h2 {
+  margin-top: 0.3rem;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+}
+
+.home-tests__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-test-link {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 2rem 0.75rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: rgba(255, 252, 247, 0.7);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s var(--ease-soft);
+}
+
+@media (hover: hover) {
+  .home-test-link:hover {
+    border-color: rgba(200, 138, 126, 0.45);
+    background: var(--color-surface-alt);
+    transform: translateX(3px);
+  }
+}
+
+.home-test-link__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.home-test-link__text {
+  color: var(--color-ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.home-test-link__arrow {
+  position: absolute;
+  top: 50%;
+  right: 0.8rem;
+  color: var(--color-gold-ink);
+  transform: translateY(-50%);
+}
+
+.home-matka {
+  display: grid;
+  gap: 0.25rem;
+  padding: clamp(1.15rem, 2.5vw, 1.5rem);
+  border: 2px solid #201a1f;
+  border-radius: var(--radius-lg);
+  color: #201a1f;
+  background:
+    radial-gradient(circle at 88% 18%, #ffe34a 0 18%, transparent 19%),
+    linear-gradient(135deg, #ffb7dc, #ff5fa8);
+  box-shadow: 5px 6px 0 #201a1f;
+  transform: rotate(-0.5deg);
+  transition: transform 0.2s var(--ease-soft), box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .home-matka:hover {
+    box-shadow: 7px 8px 0 #201a1f;
+    transform: translateY(-2px) rotate(-0.5deg);
+  }
+}
+
+.home-matka__kicker {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.home-matka__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.home-matka__text {
+  max-width: 30rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.home-matka__cta {
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-journal__grid {
+  display: grid;
+  gap: clamp(1rem, 2.4vw, 1.5rem);
+}
+
+@media (min-width: 48rem) {
+  .home-journal__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .home-ritual {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+  }
+
+  .home-ritual__mantra {
+    display: flex;
+  }
+
+  .home-ritual__side {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .home-moods__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Уведомление о cookies. */
+.cookie-banner {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  left: var(--gutter);
+  z-index: 150;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 252, 247, 0.97);
+  box-shadow: var(--shadow-soft);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+body.has-player .cookie-banner {
+  bottom: calc(var(--player-space) + 0.75rem);
+}
+
+.cookie-banner p {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.cookie-banner a {
+  color: var(--color-rose-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.cookie-banner .button {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.72rem;
 }
 
 /* ==========================================================================

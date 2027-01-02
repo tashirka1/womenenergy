@@ -92,6 +92,7 @@
   <script src="{{ "js/affirmations.js" | relURL }}" defer></script>
   <script src="{{ "js/courses.js" | relURL }}" defer></script>
   <script src="{{ "js/energy.js" | relURL }}" defer></script>
+  <script src="{{ "js/cookies.js" | relURL }}" defer></script>
   {{- /* TODO(RSY): загрузчик context.js и модуль инициализации блоков добавить сюда. */}}
   {{- if not $is404 }}
   {{- partial "seo-schema.html" . }}
@@ -225,6 +226,8 @@
     </div>
     <div class="visually-hidden" role="status" aria-live="polite" data-player-status></div>
   </div>
+
+  {{- partial "cookie-banner.html" . }}
 
   <noscript>
     <p class="noscript-note">Для аудио, тестов и вайб-зарядки включите JavaScript.</p>
