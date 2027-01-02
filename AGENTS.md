@@ -8,13 +8,38 @@
 - Будь краток: не объясняй очевидный код, если тебя об этом явно не попросили.
 - Отвечай на русском языке, как и контент проекта.
 
-## Стек технологий
-- **Генератор:** Hugo Extended `0.174.0`, Go-шаблоны, без Node.js и npm.
-- **Frontend:** чистый HTML5, CSS и Vanilla JS в `static/`.
-- **Интерактив:** локальный htmx `2.0.11` (`static/js/htmx.min.js`) — только `hx-boost`, `hx-preserve` и события htmx. Сервера приложения нет, классические `hx-get`/`hx-post` не используются.
-- **Шрифты:** локальные Cormorant Garamond и Nunito Sans (`static/fonts/`).
-- **Данные:** Markdown/front matter в `content/` и YAML в `data/`.
-- **Хостинг:** GitHub Pages + GitHub Actions (`.github/workflows/hugo.yaml`).
+## Стек и архитектура
+- Статический сайт на **Hugo Extended `0.174.0`** (Go-шаблоны) + чистый HTML5, CSS и Vanilla JS; без Node.js, npm, бандлеров и JS-фреймворков.
+- **htmx `2.0.11`** локально (`static/js/htmx.min.js`): только `hx-boost`, `hx-preserve` и события htmx; классические `hx-get`/`hx-post` не используются.
+- **Нет бэкенда, API, БД и ORM**: данные — Markdown/front matter в `content/` и YAML в `data/`, вся логика клиентская.
+- Слои: контент (`content/`) → шаблоны (`layouts/`) → статика (`static/`); `public/` — только артефакт сборки.
+- Хостинг — **GitHub Pages + GitHub Actions** (`.github/workflows/hugo.yaml`); шрифты и библиотеки хранятся локально.
+
+## Карта проекта (Repository Map)
+```text
+content/                     Контент: blog/, practices/, tests/, guides/, energy/,
+                             _index.md, dyhanie-matkoy.md, privacy.md, cookies.md, advertising.md
+layouts/
+  _default/                  baseof.html, list.html, single.html
+  partials/                  Карточки, SEO/JSON-LD, крошки, метрика, cookie-баннер, офферы
+  shortcodes/                audio, offer, affirmations, rsy, legal-contact
+  tests/                     single.html — движок тестов
+  energy/                    list.html, single.html — хаб и страницы вайбиков
+  guides/                    list.html — подборки и витрина курсов
+  matkoy/                    single.html — «Дыши маткой»
+  index.html, 404.html, robots.txt
+data/offers.yaml             Партнёрские офферы; ключ = ID для `offer` и тестов
+static/
+  css/main.css               Единственный CSS
+  js/                        IIFE-модули: player, tests, energy, affirmations, courses, cookies, nav; htmx
+  fonts/, audio/, images/, icons/, manifest.json
+hugo.toml                    baseURL, permalinks, SEO, legal, analytics, меню
+Makefile                     build, check, check-blog
+.github/workflows/hugo.yaml  CI: сборка, проверка блога, деплой на GitHub Pages
+docs/LAUNCH_CHECKLIST.md     Чек-лист запуска
+archetypes/                  Заготовка новой страницы
+public/                      Артефакт сборки — не редактировать
+```
 
 ## Архитектурные правила
 Проект разделён на слои по назначению файлов.
@@ -59,8 +84,18 @@
 - `player.js` подключается после `htmx.min.js`. Скрипты подключаются с `defer`.
 - При добавлении новых страниц/блоков учитывать аналитику: интерактивные тесты и чувствительные поля помечать `ym-hide-content`, `ym-disable-clickmap`, `ym-disable-keys`; htmx-переходы отправляют `ym(..., 'hit', ...)` по `htmx:afterSettle`.
 
-## Жёсткие ограничения
-- **Нет Node.js/npm/сборщиков** и внешних JS-зависимостей.
+## Команды сборки и верификации (Verification Loop)
+```bash
+hugo server -D          # локальный dev-сервер с черновиками
+make build              # production-сборка в public/
+make check              # сборка + проверка блога (как в CI) — обязательно после изменений
+make check-blog         # только проверка внешних ссылок в public/blog
+```
+
+После любых изменений в шаблонах, контенте, `data/`, `static/` или `hugo.toml` запусти `make check` и убедись, что сборка и проверка проходят без ошибок и предупреждений. `make check` собирает сайт и проверяет отсутствие внешних ссылок в блоге (как в CI; в CI вызывается с `HUGO_FLAGS="--baseURL ..."`).
+
+## Жёсткие ограничения (Hard Constraints)
+- **Нет Node.js/npm/сборщиков** и внешних JS-зависимостей, CDN и библиотек без явного запроса.
 - **Нет бэкенда, API и баз данных**: вся логика клиентская.
 - **Нет сбора персональных данных**: ответы тестов, дата рождения и результаты никуда не отправляются.
 - **Нет внешних ссылок и `offer` в `/blog/`**.
@@ -68,23 +103,20 @@
 - **Нет прямых путей без `relURL`** в шаблонах для внутренних ресурсов.
 - **Не редактировать `public/`** и не коммитить сгенерированные файлы.
 - **Не добавлять TODO и заглушки вместо реализации** (существующие TODO по РСЯ не трогать без запроса).
+- **Не писать абстракции и конфигурацию «на будущее»** — только решение текущей задачи.
 - **Не менять демо-офферы и демо-аудио на вымышленные «реальные» данные** без явной просьбы.
 - **Не коммитить без явной просьбы пользователя.**
 
-## Команды
-```bash
-hugo server -D          # локальный dev-сервер с черновиками
-make build              # production-сборка в public/
-make check              # сборка + проверка блога (как в CI)
-```
-
-Проверка обязательна после изменений в шаблонах, контенте, data-файлах и настройках:
-```bash
-make check
-```
-
-`make check` собирает сайт и проверяет отсутствие внешних ссылок в блоге (как в CI).
-Отдельно проверку ссылок можно запустить через `make check-blog`.
+## Указатели на глубокий контекст (Progressive Disclosure)
+Читай только при работе с соответствующей подсистемой:
+- `README.md` — обзор страниц, тестов, аффирмаций, курсов, вайб-зарядки, SEO, аналитики, шорткодов и плеера.
+- `docs/LAUNCH_CHECKLIST.md` — текущие задачи запуска (DNS, демо-данные, юридические тексты, РСЯ).
+- `LESSONS.md` — локальная методичка по Hugo и проекту (в `.gitignore`, в git не попадает); читать, если файл есть локально, при первом погружении.
+- `hugo.toml` — параметры `baseURL`, permalinks, SEO, legal, analytics и меню.
+- `layouts/partials/seo-schema.html`, `layouts/partials/metrika*.html`, `layouts/partials/cookie-banner.html` — SEO, аналитика и cookie-баннер.
+- Тесты: `README.md` (раздел «Тесты»), `content/tests/`, `layouts/tests/single.html`, `static/js/tests.js`, `data/offers.yaml`.
+- Вайб-зарядка и «Дыши маткой»: `README.md` (раздел «Вайб-зарядка»), `content/energy/`, `layouts/energy/`, `layouts/partials/energy-vibes.html`, `static/js/energy.js`, `layouts/matkoy/single.html`.
+- Плеер и аудио: `README.md` (раздел «Аудиоплеер»), `layouts/_default/baseof.html`, `layouts/shortcodes/audio.html`, `static/js/player.js`.
 
 ## Алгоритм работы над задачей
 1. Перед изменением изучи смежные файлы и конвенции раздела (`README.md`, `hugo.toml`, нужный шаблон, partial, JS-модуль).
