@@ -35,7 +35,6 @@ summaryLength = 30
   tests = "/tests/:slug/"
   blog = "/blog/:slug/"
   guides = "/guides/:slug/"
-  courses = "/courses/:slug/"
 
 # --- Таксономии ---
 # Разделы уже выполняют роль категорий, поэтому category можно
@@ -120,7 +119,3 @@ summaryLength = 30
   url = "/guides/"
   weight = 70
 
-[[menus.main]]
-  name = "Курсы"
-  url = "/courses/"
-  weight = 80

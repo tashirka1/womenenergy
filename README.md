@@ -36,7 +36,7 @@ Production-домен — `https://femflow.ru/`. В CI `baseURL` подстав�
 - `layouts/_default/list.html` — списки разделов с карточками.
 - `layouts/_default/single.html` — статьи, аудио, медитации, практики, аффирмации и подборки; FAQ из front matter выводится внизу страницы.
 - `layouts/tests/single.html` — интерактивные тесты: вопросы, результаты и скрытые до финала карточки офферов.
-- `layouts/courses/list.html` — витрина курсов из `data/offers.yaml` (офферы с `kind: course` или `kind: webinar`).
+- `layouts/guides/list.html` — подборки и витрина курсов из `data/offers.yaml` (офферы с `kind: course` или `kind: webinar`).
 - `layouts/energy/list.html` и `layouts/energy/single.html` — хаб «Вайб-зарядки» и отдельные страницы вайбиков: выбор настроения, случайный вайбик или «вайб дня», трёхминутная сессия с дыханием, фоновая музыка и финальная фраза.
 - `layouts/matkoy/single.html` — отдельная страница «Дыши маткой» с собственным дизайном: крупная типографика, стикеры, бегущая строка, сертификат подышавшей и тот же движок сессии.
 - `layouts/partials/article-card.html`, `content-eyebrow.html`, `content-meta.html`, `offer-card.html`, `seo-schema.html`, `breadcrumbs-*.html` — переиспользуемые карточки, подписи, JSON-LD и хлебные крошки.
@@ -71,7 +71,7 @@ Production-домен — `https://femflow.ru/`. В CI `baseURL` подстав�
 
 ## Курсы и фильтры
 
-`/courses/` собирает офферы с `kind: course` или `kind: webinar`. Темы фильтров задаются в `content/courses/_index.md` полем `topics`; на карточки офферов темы попадают из `topics` в `data/offers.yaml`. Фильтрация клиентская, скрипт `static/js/courses.js` обновляет `aria-pressed`, счётчик и пустое состояние. При возврате через htmx-историю фильтры инициализируются заново.
+Курсы и вебинары выводятся в разделе `/guides/` («Подборки») блоком «Курсы и вебинары» и собираются из офферов с `kind: course` или `kind: webinar`. Старый адрес `/courses/` ведёт на `/guides/` через alias. Темы фильтров задаются в `content/guides/_index.md` полем `courseTopics`; на карточки офферов темы попадают из `topics` в `data/offers.yaml`. Фильтрация клиентская, скрипт `static/js/courses.js` обновляет `aria-pressed`, счётчик и пустое состояние. При возврате через htmx-историю фильтры инициализируются заново.
 
 ## Вайб-зарядка
 
@@ -157,7 +157,7 @@ audio: "/audio/adi-shakti.mp3"   # или audio_url: "https://cdn.example.com/..
 
 Карточка берётся из `data/offers.yaml` по ключу. Кнопка CTA всегда получает `rel="nofollow sponsored"` и `target="_blank"`. В разделах `/blog/` карточка запрещена: сборка выдаст ошибку, чтобы информационные статьи не содержали прямых партнёрских ссылок. Для блога используйте внутренние виджеты и ведите пользователя на `/guides/`.
 
-Обязательные поля оффера: `title`, `url`. Поля `kind`, `partner`, `badge`, `subtitle`, `description`, `image`, `image_alt`, `cta`, `advertiser`, `erid`, `topics` — необязательные. `kind: course` или `kind: webinar` выводит оффер в витрину `/courses/`; `book` и `product` используются в подборках. Записи `demo-*` в `data/offers.yaml` являются демонстрационными: замените ссылки и тексты на реальные офферы.
+Обязательные поля оффера: `title`, `url`. Поля `kind`, `partner`, `badge`, `subtitle`, `description`, `image`, `image_alt`, `cta`, `advertiser`, `erid`, `topics` — необязательные. `kind: course` или `kind: webinar` выводит оффер в блок курсов на `/guides/`; `book` и `product` используются в подборках. Записи `demo-*` в `data/offers.yaml` являются демонстрационными: замените ссылки и тексты на реальные офферы.
 
 ### `rsy` — контейнер под блок РСЯ
 

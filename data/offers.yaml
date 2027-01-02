@@ -12,7 +12,7 @@
 #    kind, partner, badge, subtitle, description, image, image_alt,
 #    cta, advertiser, erid, topics
 #
-#  kind = "course" или "webinar" попадает в витрину /courses/.
+#  kind = "course" или "webinar" попадает в блок курсов на /guides/.
 #
 #  advertiser и erid выводятся в подписи «Реклама» и нужны для
 #  корректной маркировки. Не заполняйте их вымышленными данными.

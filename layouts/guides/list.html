@@ -5,7 +5,7 @@
     {{- $courses = $courses | append (dict "id" $id "offer" $offer) -}}
   {{- end -}}
 {{- end -}}
-{{- $topics := .Params.topics | default slice -}}
+{{- $topics := .Params.courseTopics | default slice -}}
 {{- if not $topics -}}
   {{- range $course := $courses -}}
     {{- range $course.offer.topics -}}
@@ -18,7 +18,7 @@
 
 <div class="container">
   <header class="page-header">
-    <p class="eyebrow">{{ .Params.eyebrow | default "Обучение" }}</p>
+    <p class="eyebrow">{{ .Params.eyebrow | default "Подборки" }}</p>
     <h1>{{ .Title }}</h1>
     {{- with .Description }}
     <p class="lead">{{ . }}</p>
@@ -31,8 +31,20 @@
   </div>
   {{- end }}
 
+  {{- $pages := .RegularPages -}}
+  {{- if $pages }}
+  <div class="card-grid">
+    {{- range $pages }}
+      {{ partial "article-card.html" (dict "page" . "level" 2) }}
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="empty-state">Материалы раздела скоро появятся.</p>
+  {{- end }}
+
   {{- if $courses }}
-  <section class="course-catalog" data-course-catalog aria-label="Каталог курсов">
+  <section class="course-catalog guides-courses" data-course-catalog aria-label="Курсы и вебинары">
+    <h2 class="guides-courses__title">Курсы и вебинары</h2>
     {{- if $topics }}
     <div class="course-filters" role="group" aria-label="Фильтр курсов по темам" data-course-filters>
       <button class="course-filter" type="button" data-course-filter="all" aria-pressed="true" aria-controls="course-grid">Все</button>
@@ -50,8 +62,6 @@
     </div>
     <p class="empty-state" data-course-empty hidden>По этой теме пока нет программ.</p>
   </section>
-  {{- else }}
-  <p class="empty-state">Программы скоро появятся.</p>
   {{- end }}
 </div>
 {{ end }}

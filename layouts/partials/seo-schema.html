@@ -157,7 +157,10 @@
 
 {{- $rawItems := slice -}}
 {{- $offers := hugo.Data.offers | default dict -}}
-{{- if and $isList (eq $section "courses") -}}
+{{- if and $isList (eq $section "guides") -}}
+  {{- range $page.RegularPages -}}
+    {{- $rawItems = $rawItems | append (dict "name" .Title "url" .Permalink) -}}
+  {{- end -}}
   {{- range $offerID, $offer := $offers -}}
     {{- if and (in (slice "course" "webinar") ($offer.kind | default "")) $offer.title -}}
       {{- $rawItems = $rawItems | append (partial "offer-schema-item.html" (dict "offer" $offer "id" $offerID)) -}}
