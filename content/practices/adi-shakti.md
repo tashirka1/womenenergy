@@ -5,6 +5,8 @@ eyebrow: "Мантра"
 description: "Мантра Ади Шакти: полный текст, перевод и спокойное введение в практику."
 date: 2026-12-26T09:00:00+03:00
 slug: "adi-shakti"
+aliases:
+  - "/audio/adi-shakti/"
 audio: "/audio/demo-432-pad.wav"
 audio_type: "audio/wav"
 duration: "0:32"

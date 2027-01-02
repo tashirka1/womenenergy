@@ -7,13 +7,10 @@
 {{- $valid := true -}}
 
 {{- if $id -}}
-  {{- $page = site.GetPage (printf "/audio/%s" $id) -}}
-  {{- if not $page -}}
-    {{- $page = site.GetPage (printf "/meditations/%s" $id) -}}
-  {{- end -}}
+  {{- $page = site.GetPage (printf "/practices/%s" $id) -}}
   {{- if not $page -}}
     {{- $valid = false -}}
-    {{- errorf "shortcode audio: страница с id %q не найдена в /audio/ или /meditations/ (страница: %s)" $id .Page.RelPermalink -}}
+    {{- errorf "shortcode audio: страница с id %q не найдена в /practices/ (страница: %s)" $id .Page.RelPermalink -}}
   {{- end -}}
 {{- end -}}
 
@@ -44,11 +41,7 @@
 {{- end -}}
 
 {{- if and $page (not $subtitle) -}}
-  {{- if eq $page.Section "meditations" -}}
-    {{- $subtitle = "Медитация" -}}
-  {{- else -}}
-    {{- $subtitle = "Аудио" -}}
-  {{- end -}}
+  {{- $subtitle = $page.Params.eyebrow | default "Практика" -}}
 {{- end -}}
 
 {{- if $valid -}}

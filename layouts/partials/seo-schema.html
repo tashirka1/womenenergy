@@ -50,7 +50,7 @@
 {{- $isRegular := $page.IsPage -}}
 {{- $isList := and (in (slice "section" "taxonomy" "term") $page.Kind) (not $isHome) -}}
 {{- $section := $page.Section -}}
-{{- $isAudio := and $isRegular (in (slice "audio" "meditations") $section) -}}
+{{- $isAudio := and $isRegular (or (in (slice "audio" "meditations") $section) (and (eq $section "practices") (or $page.Params.audio $page.Params.audio_url))) -}}
 {{- $isTest := and $isRegular (eq $section "tests") -}}
 {{- $isGuide := and $isRegular (eq $section "guides") -}}
 {{- $isVibe := and $isRegular (eq $section "energy") -}}

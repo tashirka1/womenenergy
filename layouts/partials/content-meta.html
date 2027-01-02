@@ -1,11 +1,14 @@
 {{- $section := .Section -}}
 {{- $meta := "" -}}
 
-{{- if in (slice "audio" "meditations") $section -}}
+{{- $isAudioPage := or (in (slice "audio" "meditations") $section) (and (eq $section "practices") (or .Params.audio .Params.audio_url)) -}}
+{{- if $isAudioPage -}}
   {{- $meta = "Слушать" -}}
   {{- with .Params.duration -}}
     {{- $meta = printf "%s · %s" $meta . -}}
   {{- end -}}
+{{- else if eq $section "practices" -}}
+  {{- $meta = "Практика" -}}
 {{- else if eq $section "tests" -}}
   {{- $meta = "Пройти тест" -}}
 {{- else if eq $section "guides" -}}

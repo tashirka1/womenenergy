@@ -48,7 +48,7 @@ vibes:
     final: "Я в безопасности в этом моменте."
     link:
       title: "Медитация «Наполнение»"
-      href: "/meditations/napolnenie/"
+      href: "/practices/napolnenie/"
 
   - id: "zlyus"
     emoji: "🔥"
@@ -140,7 +140,7 @@ vibes:
     final: "Даже в тишине я возвращаюсь к себе."
     link:
       title: "Аудио «Частота 432 Гц»"
-      href: "/audio/chastota-432-gc/"
+      href: "/practices/chastota-432-gc/"
 
   - id: "hochu-vdohnoveniya"
     emoji: "✨"

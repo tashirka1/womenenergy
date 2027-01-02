@@ -32,7 +32,7 @@ vibe:
   final: "Я возвращаюсь в своё тело и слышу его тепло."
   link:
     title: "Медитация «Наполнение»"
-    href: "/meditations/napolnenie/"
+    href: "/practices/napolnenie/"
 ---
 
 ## Третье лёгкое, серьёзно?

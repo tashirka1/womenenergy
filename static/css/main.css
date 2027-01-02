@@ -511,39 +511,39 @@ h4 {
 }
 
 .site-nav__list {
-  display: flex;
-  align-items: center;
-  gap: 0.15rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
   margin: 0;
-  padding: 0 0.1rem 0.1rem;
-  overflow-x: auto;
+  padding: 0;
   list-style: none;
-  scrollbar-width: none;
-}
-
-.site-nav__list::-webkit-scrollbar {
-  display: none;
 }
 
 .site-nav__item {
-  flex: 0 0 auto;
+  min-width: 0;
 }
 
 .site-nav__link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  padding: 0.5rem 0.75rem;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
   color: var(--color-ink-soft);
+  background: rgba(255, 252, 247, 0.55);
   font-size: 0.79rem;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.01em;
+  text-align: center;
   text-decoration: none;
   white-space: nowrap;
   transition:
     color 0.2s ease,
-    background-color 0.2s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .site-nav__link:hover {
@@ -3130,20 +3130,26 @@ h4 {
   z-index: 1;
   display: grid;
   justify-items: center;
+  gap: 0.4rem;
   color: var(--color-ink);
+  text-align: center;
 }
 
 .home-orb__core strong {
+  display: block;
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 8vw, 4.8rem);
+  font-size: clamp(3.6rem, 8vw, 5rem);
   font-weight: 600;
-  line-height: 0.9;
+  line-height: 1;
 }
 
 .home-orb__core small {
-  font-size: 0.64rem;
+  display: block;
+  padding-left: 0.14em;
+  font-size: 0.66rem;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -3218,7 +3224,7 @@ h4 {
   color: rgba(250, 247, 242, 0.84);
 }
 
-.home-mantra a:not(.button) {
+.home-mantra a:not(.button):not(.audio-embed__link) {
   color: var(--energy-butter);
 }
 
@@ -3364,11 +3370,7 @@ h4 {
 @media (min-width: 64rem) {
   .home-ritual {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: stretch;
-  }
-
-  .home-ritual__mantra {
-    display: flex;
+    align-items: start;
   }
 
   .home-ritual__side {
@@ -3437,6 +3439,10 @@ body.has-player .cookie-banner {
   .brand__tagline {
     display: block;
   }
+
+  .site-nav__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 48rem) {
@@ -3470,6 +3476,24 @@ body.has-player .cookie-banner {
   .site-nav {
     width: auto;
     margin-left: auto;
+  }
+
+  .site-nav__list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.15rem;
+  }
+
+  .site-nav__link {
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 0.5rem 0.75rem;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .site-nav__link[aria-current="page"] {
+    border-color: transparent;
   }
 }
 

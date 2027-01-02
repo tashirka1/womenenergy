@@ -30,8 +30,6 @@ summaryLength = 30
 
 # Плоские ЧПУ: без дат, вложенных папок и лишних сегментов.
 [permalinks.page]
-  audio = "/audio/:slug/"
-  meditations = "/meditations/:slug/"
   practices = "/practices/:slug/"
   affirmations = "/affirmations/:slug/"
   tests = "/tests/:slug/"
@@ -93,19 +91,9 @@ summaryLength = 30
 
 # --- Главное меню ---
 [[menus.main]]
-  name = "Аудио"
-  url = "/audio/"
-  weight = 10
-
-[[menus.main]]
-  name = "Медитации"
-  url = "/meditations/"
-  weight = 20
-
-[[menus.main]]
   name = "Практики"
   url = "/practices/"
-  weight = 30
+  weight = 10
 
 [[menus.main]]
   name = "Вайб"

@@ -5,6 +5,8 @@ eyebrow: "Медитация"
 description: "Медитация для возвращения ощущения внутренней опоры и спокойного присутствия в теле."
 date: 2026-12-24T09:00:00+03:00
 slug: "napolnenie"
+aliases:
+  - "/meditations/napolnenie/"
 audio_url: "/audio/demo-432-pad.wav"
 audio_type: "audio/wav"
 duration: "0:32"
