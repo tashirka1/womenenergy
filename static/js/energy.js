@@ -120,12 +120,6 @@
     });
   }
 
-  function findVibe(vibes, id) {
-    return vibes.find(function (vibe) {
-      return vibe.id === id;
-    });
-  }
-
   function pauseGlobalPlayer() {
     const globalAudio = document.querySelector('[data-player-audio]');
     if (globalAudio && !globalAudio.paused) {
@@ -211,18 +205,6 @@
     }
 
     setMode('mood');
-
-    // Compatibility with old shared links like /energy/#na-nule.
-    const rawHash = location.hash.replace(/^#/, '');
-    if (rawHash) {
-      try {
-        const decoded = decodeURIComponent(rawHash);
-        const legacyVibe = findVibe(vibes, decoded);
-        if (legacyVibe && legacyVibe.url) window.location.replace(legacyVibe.url);
-      } catch (error) {
-        /* Ignore malformed hashes. */
-      }
-    }
   }
 
   function initVibe(root) {

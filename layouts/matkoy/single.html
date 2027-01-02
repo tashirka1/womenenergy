@@ -24,7 +24,7 @@
 
 <div class="container energy-page matka-page">
   <header class="matka-hero">
-    <div class="matka-hero__copy">
+    <div>
       <p class="matka-kicker">Дыхательная практика · 3 минуты</p>
       <h1>{{ .Title }}</h1>
       {{- with .Description }}
@@ -51,7 +51,6 @@
   </div>
 
   <section
-    class="matka-practice"
     data-energy-vibe
     data-energy-start-label="Подышать"
     data-energy-pause-label="Пауза"
@@ -62,7 +61,7 @@
       <div class="energy-session__top">
         <p class="energy-session__vibe"><span data-energy-session-emoji aria-hidden="true">{{ $vibe.emoji }}</span> <span data-energy-session-name>{{ $vibe.title }}</span></p>
         <div class="energy-session__tools">
-          <button class="energy-music matka-music" type="button" data-energy-music-toggle aria-pressed="true">
+          <button class="energy-music" type="button" data-energy-music-toggle aria-pressed="true">
             <span aria-hidden="true">♪</span> Фон
           </button>
           <p class="energy-session__timer" role="timer" aria-label="Осталось времени" data-energy-timer>03:00</p>
@@ -112,7 +111,6 @@
     </div>
 
     <audio
-      class="energy-audio"
       data-energy-audio
       loop
       preload="none"
