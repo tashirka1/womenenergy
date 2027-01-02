@@ -3,6 +3,9 @@
 /resources/_gen/
 .hugo_build.lock
 
+# Local learning notes
+LESSONS.md
+
 # OS and editor files
 .DS_Store
 Thumbs.db
