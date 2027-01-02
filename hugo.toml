@@ -104,6 +104,11 @@ summaryLength = 30
   weight = 30
 
 [[menus.main]]
+  name = "Вайб"
+  url = "/energy/"
+  weight = 35
+
+[[menus.main]]
   name = "Аффирмации"
   url = "/affirmations/"
   weight = 40

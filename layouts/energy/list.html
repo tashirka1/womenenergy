@@ -1,0 +1,129 @@
+{{ define "main" }}
+{{- $vibes := slice -}}
+{{- range .Params.vibes -}}
+  {{- $linkTitle := "" -}}
+  {{- $linkHref := "" -}}
+  {{- with .link -}}
+    {{- with .title -}}{{- $linkTitle = . -}}{{- end -}}
+    {{- with .href -}}{{- $linkHref = . | relURL -}}{{- end -}}
+  {{- end -}}
+  {{- $vibes = $vibes | append (dict
+    "id" .id
+    "emoji" .emoji
+    "title" .title
+    "tagline" .tagline
+    "accent" (.accent | default "butter")
+    "breath" .breath
+    "steps" .steps
+    "final" .final
+    "link" (dict "title" $linkTitle "href" $linkHref)
+  ) -}}
+{{- end -}}
+{{- if not $vibes -}}
+  {{- errorf "energy: во front matter страницы %s не заполнено поле vibes" .RelPermalink -}}
+{{- end -}}
+
+<div class="container energy-page">
+  <header class="energy-hero">
+    <div class="energy-hero__copy">
+      <p class="eyebrow">{{ .Params.eyebrow | default "Зарядка" }}</p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="lead">{{ . }}</p>
+      {{- end }}
+    </div>
+    <p class="energy-sticker" aria-hidden="true">
+      <span>3 минуты</span>
+      <span>без звука</span>
+      <span>только для себя</span>
+    </p>
+  </header>
+
+  <section class="energy" data-energy aria-label="Вайб-зарядка">
+    <div data-energy-picker>
+      <div class="energy-modes" role="group" aria-label="Способ выбрать вайбик">
+        <button class="energy-mode" type="button" data-energy-mode="mood" aria-pressed="true">По настроению</button>
+        <button class="energy-mode" type="button" data-energy-mode="daily" aria-pressed="false">Вайб дня</button>
+        <button class="energy-mode" type="button" data-energy-mode="random" aria-pressed="false">Случайно</button>
+      </div>
+
+      <div class="energy-panel" data-energy-panel="mood">
+        <div class="energy-panel__head">
+          <h2>Что сейчас ближе?</h2>
+          <p>Выбери вайбик — и начнётся трёхминутная зарядка.</p>
+        </div>
+        <div class="energy-vibes">
+          {{- range .Params.vibes }}
+          <button class="energy-vibe energy-accent--{{ .accent | default "butter" }}" type="button" data-energy-start="{{ .id }}">
+            <span class="energy-vibe__emoji" aria-hidden="true">{{ .emoji }}</span>
+            <span class="energy-vibe__title">{{ .title }}</span>
+            <span class="energy-vibe__tagline">{{ .tagline }}</span>
+            <span class="energy-vibe__meta">3 минуты <span aria-hidden="true">→</span></span>
+          </button>
+          {{- end }}
+        </div>
+      </div>
+
+      <div class="energy-panel" data-energy-panel="daily" hidden>
+        <div class="energy-daily energy-accent--butter" data-energy-daily-card>
+          <p class="energy-daily__eyebrow">Вайбик дня</p>
+          <span class="energy-daily__emoji" aria-hidden="true" data-energy-daily-emoji></span>
+          <h2 data-energy-daily-title></h2>
+          <p data-energy-daily-tagline></p>
+          <button class="energy-button energy-button--primary" type="button" data-energy-start-daily>Зарядиться</button>
+          <p class="energy-daily__hint">Сегодняшний вайбик одинаковый для всех — можно возвращаться к нему в течение дня.</p>
+        </div>
+      </div>
+
+      <div class="energy-panel" data-energy-panel="random" hidden>
+        <div class="energy-random">
+          <span class="energy-random__emoji" aria-hidden="true">🎲</span>
+          <h2>Довериться случаю?</h2>
+          <p>Пусть вайбик выберет за тебя. Иногда случайность знает, что нам нужно.</p>
+          <button class="energy-button energy-button--primary" type="button" data-energy-start-random>Мне повезёт</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="energy-session" data-energy-session tabindex="-1" hidden>
+      <div class="energy-session__top">
+        <p class="energy-session__vibe"><span data-energy-session-emoji aria-hidden="true"></span> <span data-energy-session-name></span></p>
+        <p class="energy-session__timer" role="timer" aria-label="Осталось времени" data-energy-timer>03:00</p>
+      </div>
+      <div class="energy-session__body">
+        <div class="energy-breath" aria-hidden="true">
+          <div class="energy-breath__circle" data-energy-breath><span>✦</span></div>
+          <p class="energy-breath__label" data-energy-breath-label>Дыши</p>
+        </div>
+        <div class="energy-session__copy">
+          <p class="energy-session__text" data-energy-stage-text></p>
+          <div class="energy-session__actions">
+            <button class="energy-button energy-button--ghost" type="button" data-energy-pause>Пауза</button>
+            <button class="energy-button energy-button--text" type="button" data-energy-stop>Закончить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="energy-result" data-energy-result tabindex="-1" hidden>
+      <p class="energy-result__eyebrow">Твой вайбик</p>
+      <p class="energy-result__vibe"><span data-energy-result-emoji aria-hidden="true"></span> <span data-energy-result-name></span></p>
+      <blockquote class="energy-result__phrase" data-energy-result-phrase></blockquote>
+      <a class="energy-result__link" data-energy-result-link hidden></a>
+      <div class="energy-result__actions">
+        <button class="energy-button energy-button--primary" type="button" data-energy-restart>Ещё раз</button>
+        <button class="energy-button energy-button--ghost" type="button" data-energy-back>Выбрать другой вайбик</button>
+      </div>
+    </div>
+
+    <p class="visually-hidden" role="status" aria-live="polite" data-energy-status></p>
+    <script type="application/json" data-energy-config>{{ $vibes | jsonify | safeJS }}</script>
+  </section>
+
+  {{- with .Content }}
+  <div class="prose energy-note">
+    {{ . }}
+  </div>
+  {{- end }}
+</div>
+{{ end }}
