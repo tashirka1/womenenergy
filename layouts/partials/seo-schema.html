@@ -49,6 +49,7 @@
 {{- $isHome := $page.IsHome -}}
 {{- $isRegular := $page.IsPage -}}
 {{- $isList := and (in (slice "section" "taxonomy" "term") $page.Kind) (not $isHome) -}}
+{{- $isCollection := and $isList (ne $page.Section "energy") -}}
 {{- $section := $page.Section -}}
 {{- $isAudio := and $isRegular (in (slice "audio" "meditations") $section) -}}
 {{- $isTest := and $isRegular (eq $section "tests") -}}
@@ -202,7 +203,7 @@
 {{- end -}}
 
 {{- $pageType := "WebPage" -}}
-{{- if $isList -}}
+{{- if $isCollection -}}
   {{- $pageType = "CollectionPage" -}}
 {{- end -}}
 {{- $webPage := dict
