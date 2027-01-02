@@ -242,6 +242,7 @@
           input.name = `test-${testId}-q${index}`;
           input.value = String(optionIndex);
           input.checked = answers[index] === optionIndex;
+          input.classList.add('ym-disable-keys');
 
           const mark = element('span', 'test__option-mark');
           mark.setAttribute('aria-hidden', 'true');
@@ -323,6 +324,7 @@
         input.id = `test-birth-${testId}`;
         input.name = 'birth-date';
         input.className = 'test__date';
+        input.classList.add('ym-disable-keys');
         input.min = '1900-01-01';
         input.max = todayString();
         input.required = true;

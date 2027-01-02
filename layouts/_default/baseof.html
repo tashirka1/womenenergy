@@ -93,6 +93,7 @@
   {{- if not $is404 }}
   {{- partial "seo-schema.html" . }}
   {{- end }}
+  {{- partial "metrika.html" . }}
 </head>
 
 <body class="site" hx-boost="true">
@@ -222,5 +223,6 @@
   <noscript>
     <p class="noscript-note">Для аудио, тестов и вайб-зарядки включите JavaScript.</p>
   </noscript>
+  {{- partial "metrika-noscript.html" . }}
 </body>
 </html>

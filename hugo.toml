@@ -87,6 +87,10 @@ summaryLength = 30
   yandex = ""
   google = ""
 
+# Аналитика: Яндекс Метрика.
+[params.analytics]
+  yandexMetrika = 116851889
+
 # --- Главное меню ---
 [[menus.main]]
   name = "Аудио"

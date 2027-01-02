@@ -102,6 +102,12 @@ Production-домен — `https://topbeaty.ru/`. В CI `baseURL` подстав
 - В workflow после сборки добавлена проверка: если в `/blog/` появится внешняя ссылка `<a href="http…">`, сборка завершится ошибкой.
 - Оставшиеся задачи и порядок запуска — в [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md).
 
+## Аналитика
+
+Подключена «Яндекс Метрика» с ID `116851889`. ID хранится в `[params.analytics] yandexMetrika` в `hugo.toml`, код счётчика — в `layouts/partials/metrika.html`, noscript-пиксель — в `layouts/partials/metrika-noscript.html`. Если ID пустой, оба partial ничего не выводят.
+
+Включены `webvisor` и `clickmap`, а для htmx-переходов после `htmx:afterSettle` отправляется `ym(..., 'hit', ...)`, чтобы смена страниц без перезагрузки тоже попадала в статистику. Блок интерактивных тестов помечен `ym-hide-content` и `ym-disable-clickmap`, а поля тестов — `ym-disable-keys`: ответы и дата рождения не должны попадать в Вебвизор и карту кликов. Тексты `/privacy/` и `/cookies/` обновлены под Метрику; перед публикацией их всё ещё стоит проверить у юриста.
+
 ## Соцсети
 
 Для превью в мессенджерах и соцсетях на всех страницах выводятся `og:image`, `og:image:width/height`, `og:image:alt`, `twitter:card=summary_large_image`, `twitter:image`, `twitter:title` и `twitter:description`. Картинка — `static/images/og-default.jpg`.
