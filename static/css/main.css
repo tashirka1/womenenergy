@@ -116,7 +116,7 @@
   --color-surface-alt: #fffcf7;
   --color-ink: #2c2523;
   --color-ink-soft: #65544e;
-  --color-ink-faint: #7a6861;
+  --color-ink-faint: #6b5a54;
   --color-rose: #c88a7e;
   --color-rose-soft: #e8cbc4;
   --color-rose-ink: #8c5349;
@@ -397,25 +397,16 @@ h4 {
 
 .site {
   position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
   overflow-x: clip;
-}
-
-/* Ауры лежат над фоном html, но под контентом. */
-.site::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
   background:
     radial-gradient(38rem 31rem at 7% -4%, rgba(200, 138, 126, 0.2), transparent 70%),
     radial-gradient(34rem 29rem at 103% 9%, rgba(197, 160, 89, 0.16), transparent 72%),
-    radial-gradient(46rem 32rem at 52% 105%, rgba(200, 138, 126, 0.1), transparent 75%);
+    radial-gradient(46rem 32rem at 52% 105%, rgba(200, 138, 126, 0.1), transparent 75%),
+    var(--color-bg);
 }
 
 .site.has-player .site-footer {
@@ -2381,7 +2372,7 @@ h4 {
 }
 
 .energy-vibe__tagline {
-  color: var(--color-ink-soft);
+  color: #3f3531;
   font-size: 0.82rem;
   line-height: 1.5;
 }
