@@ -2,6 +2,7 @@
   'use strict';
 
   const initialized = new WeakSet();
+  const syncers = new WeakMap();
   const SESSION_SECONDS = 180;
   const ACCENTS = ['butter', 'lilac', 'coral', 'rose', 'mint', 'sky', 'lemon', 'peach'];
   const reduceMotionQuery = window.matchMedia
@@ -49,6 +50,36 @@
     const parts = moscowDate();
     const dayNumber = Math.floor(Date.UTC(parts.year, parts.month - 1, parts.day) / 86400000);
     return ((dayNumber % length) + length) % length;
+  }
+
+  function copyFallback(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-9999px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch (error) {
+      copied = false;
+    }
+
+    area.remove();
+    return copied;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text)
+        .then(function () { return true; })
+        .catch(function () { return copyFallback(text); });
+    }
+    return Promise.resolve(copyFallback(text));
   }
 
   function initEnergy(root) {
@@ -99,6 +130,9 @@
     const resultNameEl = root.querySelector('[data-energy-result-name]');
     const resultPhraseEl = root.querySelector('[data-energy-result-phrase]');
     const resultLinkEl = root.querySelector('[data-energy-result-link]');
+    const sessionNoteEl = root.querySelector('[data-energy-session-note]');
+    const resultNoteEl = root.querySelector('[data-energy-result-note]');
+    const copyButtons = Array.prototype.slice.call(root.querySelectorAll('[data-energy-copy-link]'));
 
     if (!stageTextEl || !breathCircleEl || !timerEl) return;
 
@@ -120,6 +154,17 @@
 
     function show(node) {
       if (node) node.hidden = false;
+    }
+
+    function setNote(node, text) {
+      if (!node) return;
+      if (text) {
+        node.textContent = text;
+        show(node);
+      } else {
+        node.textContent = '';
+        hide(node);
+      }
     }
 
     function setAccent(node, accent) {
@@ -151,6 +196,45 @@
       return vibes.find(function (vibe) {
         return vibe.id === id;
       });
+    }
+
+    function hashVibe() {
+      const raw = location.hash.replace(/^#/, '');
+      if (!raw) return null;
+      try {
+        return findVibe(decodeURIComponent(raw)) || null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function syncFromHash() {
+      const vibe = hashVibe();
+      if (vibe) {
+        if (!(currentVibe && currentVibe.id === vibe.id && !sessionEl.hidden)) {
+          prepareSession(vibe);
+        }
+        return;
+      }
+      if (!location.hash && (!sessionEl.hidden || !resultEl.hidden)) {
+        returnToPicker();
+      }
+    }
+
+    function shareUrlFor(vibe) {
+      const base = location.href.split('#')[0];
+      return vibe ? base + '#' + vibe.id : base;
+    }
+
+    function setUrlVibe(vibe) {
+      try {
+        let state = history.state;
+        if (!state || typeof state !== 'object') state = {};
+        state = Object.assign({}, state, { energyVibe: vibe ? vibe.id : null });
+        history.replaceState(state, '', shareUrlFor(vibe));
+      } catch (error) {
+        /* No History API: the links still work, just without URL updates. */
+      }
     }
 
     function setMode(mode) {
@@ -275,19 +359,59 @@
       setAccent(resultEl, vibe.accent);
       setText(sessionEmojiEl, vibe.emoji);
       setText(sessionNameEl, vibe.title);
+      setNote(sessionNoteEl, vibe.note || '');
       setTimer(0);
       updateStage(0, false);
       updateBreath(0);
       if (pauseButton) setText(pauseButton, 'Пауза');
+      if (stopButton) setText(stopButton, 'Закончить');
+      setUrlVibe(vibe);
       hide(picker);
       hide(resultEl);
       show(sessionEl);
       if (statusEl) {
-        statusEl.textContent = 'Зарядка началась. ' + (stageTextEl.textContent || '');
+        statusEl.textContent = 'Зарядка началась. ' +
+          (vibe.note ? vibe.note + ' ' : '') +
+          (stageTextEl.textContent || '');
       }
       focusNode(pauseButton || sessionEl);
       reveal(sessionEl);
       rafId = requestAnimationFrame(tick);
+    }
+
+    function prepareSession(vibe) {
+      if (!vibe) return;
+      stopRaf();
+      currentVibe = vibe;
+      lastVibeId = vibe.id;
+      sessionState = null;
+      stageIndex = -1;
+      lastTimerText = '';
+      lastPhase = '';
+      sessionEl.classList.remove('is-paused');
+      if (breathCircleEl) {
+        breathCircleEl.style.transform = prefersReducedMotion() ? 'scale(0.92)' : 'scale(0.78)';
+      }
+      setAccent(sessionEl, vibe.accent);
+      setAccent(resultEl, vibe.accent);
+      setText(sessionEmojiEl, vibe.emoji);
+      setText(sessionNameEl, vibe.title);
+      setNote(sessionNoteEl, vibe.note || '');
+      setTimer(0);
+      updateStage(0, false);
+      updateBreath(0);
+      if (pauseButton) setText(pauseButton, 'Начать');
+      if (stopButton) setText(stopButton, 'Назад');
+      setUrlVibe(vibe);
+      hide(picker);
+      hide(resultEl);
+      show(sessionEl);
+      if (statusEl) {
+        statusEl.textContent = 'Зарядка готова. Нажми «Начать».' +
+          (vibe.note ? ' ' + vibe.note : '');
+      }
+      focusNode(pauseButton || sessionEl);
+      reveal(sessionEl);
     }
 
     function pauseSession() {
@@ -320,6 +444,7 @@
       setText(resultEmojiEl, vibe.emoji);
       setText(resultNameEl, vibe.title);
       setText(resultPhraseEl, vibe.final);
+      setNote(resultNoteEl, vibe.note || '');
       if (resultLinkEl) {
         if (vibe.link && vibe.link.href) {
           resultLinkEl.href = vibe.link.href;
@@ -355,6 +480,7 @@
       stopRaf();
       sessionState = null;
       sessionEl.classList.remove('is-paused');
+      setUrlVibe(null);
       setMode('mood');
       hide(sessionEl);
       hide(resultEl);
@@ -380,7 +506,15 @@
     });
 
     Array.prototype.forEach.call(root.querySelectorAll('[data-energy-start]'), function (button) {
-      button.addEventListener('click', function () {
+      button.addEventListener('click', function (event) {
+        if (
+          event &&
+          (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey)
+        ) {
+          return;
+        }
+        if (event) event.preventDefault();
         startSession(findVibe(button.getAttribute('data-energy-start')));
       });
     });
@@ -399,13 +533,17 @@
 
     if (pauseButton) {
       pauseButton.addEventListener('click', function () {
-        if (sessionState && sessionState.paused) resumeSession();
+        if (!sessionState) startSession(currentVibe);
+        else if (sessionState.paused) resumeSession();
         else pauseSession();
       });
     }
 
     if (stopButton) {
-      stopButton.addEventListener('click', stopSession);
+      stopButton.addEventListener('click', function () {
+        if (!sessionState) returnToPicker();
+        else stopSession();
+      });
     }
 
     if (restartButton) {
@@ -418,11 +556,34 @@
       backButton.addEventListener('click', returnToPicker);
     }
 
+    copyButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        if (!currentVibe) return;
+        const originalLabel = button.textContent;
+        copyText(shareUrlFor(currentVibe)).then(function (copied) {
+          if (!button.isConnected) return;
+          if (statusEl) {
+            statusEl.textContent = copied
+              ? 'Ссылка на вайбик скопирована.'
+              : 'Не удалось скопировать ссылку.';
+          }
+          if (copied) {
+            button.textContent = 'Скопировано';
+            window.setTimeout(function () {
+              if (button.isConnected) button.textContent = originalLabel;
+            }, 1800);
+          }
+        });
+      });
+    });
+
     setMode('mood');
     hide(sessionEl);
     hide(resultEl);
     show(picker);
     if (statusEl) statusEl.textContent = '';
+    syncers.set(root, syncFromHash);
+    syncFromHash();
   }
 
   function initAll() {
@@ -437,5 +598,12 @@
 
   ['htmx:afterSwap', 'htmx:afterSettle', 'htmx:historyRestore', 'htmx:load'].forEach(function (eventName) {
     document.body.addEventListener(eventName, initAll);
+  });
+
+  window.addEventListener('hashchange', function () {
+    const root = document.querySelector('[data-energy]');
+    if (!root) return;
+    const sync = syncers.get(root);
+    if (sync) sync();
   });
 })();

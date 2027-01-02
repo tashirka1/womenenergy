@@ -16,6 +16,7 @@
     "breath" .breath
     "steps" .steps
     "final" .final
+    "note" (.note | default "")
     "link" (dict "title" $linkTitle "href" $linkHref)
   ) -}}
 {{- end -}}
@@ -54,12 +55,12 @@
         </div>
         <div class="energy-vibes">
           {{- range .Params.vibes }}
-          <button class="energy-vibe energy-accent--{{ .accent | default "butter" }}" type="button" data-energy-start="{{ .id }}">
+          <a class="energy-vibe energy-accent--{{ .accent | default "butter" }}" href="#{{ .id }}" data-energy-start="{{ .id }}">
             <span class="energy-vibe__emoji" aria-hidden="true">{{ .emoji }}</span>
             <span class="energy-vibe__title">{{ .title }}</span>
             <span class="energy-vibe__tagline">{{ .tagline }}</span>
             <span class="energy-vibe__meta">3 минуты <span aria-hidden="true">→</span></span>
-          </button>
+          </a>
           {{- end }}
         </div>
       </div>
@@ -90,6 +91,7 @@
         <p class="energy-session__vibe"><span data-energy-session-emoji aria-hidden="true"></span> <span data-energy-session-name></span></p>
         <p class="energy-session__timer" role="timer" aria-label="Осталось времени" data-energy-timer>03:00</p>
       </div>
+      <p class="energy-caution" role="note" data-energy-session-note hidden></p>
       <div class="energy-session__body">
         <div class="energy-breath" aria-hidden="true">
           <div class="energy-breath__circle" data-energy-breath><span>✦</span></div>
@@ -99,6 +101,7 @@
           <p class="energy-session__text" data-energy-stage-text></p>
           <div class="energy-session__actions">
             <button class="energy-button energy-button--ghost" type="button" data-energy-pause>Пауза</button>
+            <button class="energy-button energy-button--text" type="button" data-energy-copy-link>Скопировать ссылку</button>
             <button class="energy-button energy-button--text" type="button" data-energy-stop>Закончить</button>
           </div>
         </div>
@@ -110,8 +113,10 @@
       <p class="energy-result__vibe"><span data-energy-result-emoji aria-hidden="true"></span> <span data-energy-result-name></span></p>
       <blockquote class="energy-result__phrase" data-energy-result-phrase></blockquote>
       <a class="energy-result__link" data-energy-result-link hidden></a>
+      <p class="energy-caution" role="note" data-energy-result-note hidden></p>
       <div class="energy-result__actions">
         <button class="energy-button energy-button--primary" type="button" data-energy-restart>Ещё раз</button>
+        <button class="energy-button energy-button--text" type="button" data-energy-copy-link>Скопировать ссылку</button>
         <button class="energy-button energy-button--ghost" type="button" data-energy-back>Выбрать другой вайбик</button>
       </div>
     </div>

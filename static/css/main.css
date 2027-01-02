@@ -2232,6 +2232,7 @@ h4 {
   background: var(--vibe-bg, var(--energy-butter));
   box-shadow: 4px 5px 0 rgba(44, 37, 35, 0.1);
   font: inherit;
+  text-decoration: none;
   text-align: left;
   cursor: pointer;
   transform: rotate(var(--vibe-tilt, 0deg));
@@ -2362,6 +2363,23 @@ h4 {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.energy-caution {
+  margin: 1rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--color-gold);
+  border-radius: 0.65rem;
+  color: var(--color-ink-soft);
+  background: rgba(255, 250, 236, 0.78);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.energy-result .energy-caution {
+  max-width: 38rem;
+  margin: 1rem auto 0;
+  text-align: left;
 }
 
 .energy-session__vibe {
