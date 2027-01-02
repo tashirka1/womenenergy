@@ -951,6 +951,13 @@ h4 {
   text-decoration: none;
 }
 
+.card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+
 .card__title a:hover {
   color: var(--color-rose-ink);
 }

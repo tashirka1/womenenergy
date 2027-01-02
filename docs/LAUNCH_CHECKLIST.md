@@ -11,10 +11,11 @@
 - Фильтры витрины курсов.
 - Юридические страницы-шаблоны, 404, OG-картинка.
 - Проверка блога на внешние ссылки в CI.
+- PNG/ICO-иконки, `apple-touch-icon` и web manifest (`manifest.json`).
 
 ## Закрытые и проверенные пункты
 
-- [x] Push-триггер в `.github/workflows/hugo.yaml`: по решению владельца оставлен только ручной запуск `workflow_dispatch`. Автодеплой не возвращаем (коммит `4f6c4dd`).
+- [x] Автодеплой: workflow `.github/workflows/hugo.yaml` запускается на `push` в `main`, ручной запуск через `workflow_dispatch` сохранён.
 - [x] **Settings → Pages → Build and deployment → Source** переключено на **GitHub Actions** (подтверждено владельцем).
 - [x] Production-проверка `https://topbeaty.ru/`: главная, разделы и юридические страницы отвечают `200`; canonical — `https://topbeaty.ru/...`; `robots.txt` содержит `Sitemap: https://topbeaty.ru/sitemap.xml`; `sitemap.xml` валиден и использует production-домен; несуществующий адрес отдаёт `404` с кастомной страницей и `noindex, follow`; `https://tashirka1.github.io/womenenergy/` редиректит на `https://topbeaty.ru/` (301). `baseURL` в CI подставляется через `actions/configure-pages`.
 - [ ] Настроить `www`-поддомен: сейчас `www.topbeaty.ru` указывает на сторонний IP `5.101.152.161` (не GitHub Pages), отдаёт старую страницу по HTTP и не отвечает по HTTPS. Нужно добавить CNAME `www` → `tashirka1.github.io` (и убрать старую A-запись), после чего GitHub Pages сможет перенаправлять `www` на `https://topbeaty.ru/`.

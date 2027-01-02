@@ -26,7 +26,7 @@ hugo --gc --minify
 
 1. Запушьте проект в репозиторий на GitHub (ветка `main`).
 2. В настройках репозитория: **Settings → Pages → Build and deployment → Source** выберите **GitHub Actions**.
-3. Сейчас workflow `.github/workflows/hugo.yaml` запускается вручную через **Actions → Deploy Hugo site to GitHub Pages → Run workflow** (`workflow_dispatch`). Push-триггер в `main` отключён; чтобы вернуть автодеплой, добавьте блок `push` обратно.
+3. Workflow `.github/workflows/hugo.yaml` деплоит сайт при каждом пуше в `main` и доступен для ручного запуска через **Actions → Deploy Hugo site to GitHub Pages → Run workflow** (`workflow_dispatch`).
 
 Production-домен — `https://topbeaty.ru/`. В CI `baseURL` подставляется автоматически через `actions/configure-pages`, поэтому проект работает и по адресу `https://username.github.io/repository/`, и на кастомном домене. В `hugo.toml` для локальных production-сборок указан `https://topbeaty.ru/`; при смене домена обновите его там же.
 
@@ -78,6 +78,7 @@ Production-домен — `https://topbeaty.ru/`. В CI `baseURL` подстав
 - У статей блога с полем `faq` выводится видимый блок «Частые вопросы» и `FAQPage`.
 - `sitemap.xml` генерирует Hugo; `layouts/robots.txt` добавляет корректную строку `Sitemap` с учётом `baseURL`.
 - У аудиостраниц должны быть заполнены `audio`/`audio_url`, `audio_type`, `duration_iso`; у подборок с офферами — поле `offers`.
+- Иконки: `static/favicon.ico` (16/32/48), `favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (180×180). Манифест — `static/manifest.json` с иконками 192/512 в `static/icons/`; теги иконок и манифеста выводятся в `baseof.html`. `twitter:site` появится после заполнения `[params.seo] twitterHandle`.
 
 ## Правовые страницы, 404 и OG
 

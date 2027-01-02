@@ -75,7 +75,7 @@ summaryLength = 30
   ogImageWidth = 1200
   ogImageHeight = 630
   ogImageAlt = "Женская энергия — мантры, медитации и практики"
-  # twitterHandle = ""
+  # twitterHandle = "@yourusername"  # реальный X/Twitter-аккаунт для twitter:site
 
 # TODO(legal): перед публикацией укажите юрлицо/ИП, реквизиты и проверьте тексты документов у юриста.
 [params.legal]
