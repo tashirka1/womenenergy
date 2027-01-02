@@ -1,0 +1,91 @@
+{{ define "main" }}
+{{- $section := .CurrentSection -}}
+{{- $vibes := partial "energy-vibes.html" $section -}}
+{{- $matches := where $vibes "id" .Params.vibe -}}
+{{- if not $matches -}}
+  {{- errorf "energy: вайбик %q не найден в content/energy/_index.md (%s)" (.Params.vibe | default "") .RelPermalink -}}
+{{- end -}}
+{{- $vibe := index $matches 0 -}}
+
+<div class="container energy-page">
+  <header class="energy-hero">
+    <div class="energy-hero__copy">
+      <p class="eyebrow">Вайб-зарядка</p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="lead">{{ . }}</p>
+      {{- end }}
+    </div>
+    <p class="energy-sticker" aria-hidden="true">
+      <span>3 минуты</span>
+      <span>тихая музыка</span>
+      <span>только для себя</span>
+    </p>
+  </header>
+
+  <section class="energy" data-energy-vibe aria-label="Вайб-зарядка: {{ .Title }}">
+    <div class="energy-session energy-accent--{{ $vibe.accent }}" data-energy-session tabindex="-1">
+      <div class="energy-session__top">
+        <p class="energy-session__vibe"><span data-energy-session-emoji aria-hidden="true">{{ $vibe.emoji }}</span> <span data-energy-session-name>{{ $vibe.title }}</span></p>
+        <div class="energy-session__tools">
+          <button class="energy-music" type="button" data-energy-music-toggle aria-pressed="true">
+            <span aria-hidden="true">♪</span> Музыка
+          </button>
+          <p class="energy-session__timer" role="timer" aria-label="Осталось времени" data-energy-timer>03:00</p>
+        </div>
+      </div>
+      <p class="energy-caution" role="note" data-energy-session-note{{ if not $vibe.note }} hidden{{ end }}>{{ $vibe.note }}</p>
+      <div class="energy-session__body">
+        <div class="energy-breath" aria-hidden="true">
+          <div class="energy-breath__circle" data-energy-breath><span>✦</span></div>
+          <p class="energy-breath__label" data-energy-breath-label>Дыши</p>
+        </div>
+        <div class="energy-session__copy">
+          <p class="energy-session__text" data-energy-stage-text>{{ (index $vibe.steps 0).text }}</p>
+          <div class="energy-session__actions">
+            <button class="energy-button energy-button--ghost" type="button" data-energy-pause>Начать</button>
+            <button class="energy-button energy-button--text" type="button" data-energy-copy-link>Скопировать ссылку</button>
+            <button class="energy-button energy-button--text" type="button" data-energy-stop hidden>Закончить</button>
+            <a class="energy-button energy-button--text" href="{{ "energy/" | relURL }}">Все вайбики</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="energy-result energy-accent--{{ $vibe.accent }}" data-energy-result tabindex="-1" hidden>
+      <p class="energy-result__eyebrow">Твой вайбик</p>
+      <p class="energy-result__vibe"><span data-energy-result-emoji aria-hidden="true">{{ $vibe.emoji }}</span> <span data-energy-result-name>{{ $vibe.title }}</span></p>
+      <blockquote class="energy-result__phrase" data-energy-result-phrase>{{ $vibe.final }}</blockquote>
+      <a
+        class="energy-result__link"
+        data-energy-result-link
+        href="{{ $vibe.link.href | default "" }}"
+        {{- if not $vibe.link.href }} hidden{{ end }}
+      >{{ $vibe.link.title }}</a>
+      <p class="energy-caution" role="note" data-energy-result-note{{ if not $vibe.note }} hidden{{ end }}>{{ $vibe.note }}</p>
+      <div class="energy-result__actions">
+        <button class="energy-button energy-button--primary" type="button" data-energy-restart>Ещё раз</button>
+        <button class="energy-button energy-button--text" type="button" data-energy-copy-link>Скопировать ссылку</button>
+        <a class="energy-button energy-button--ghost" href="{{ "energy/" | relURL }}">Выбрать другой вайбик</a>
+      </div>
+    </div>
+
+    <audio
+      class="energy-audio"
+      data-energy-audio
+      loop
+      preload="none"
+      src="{{ "audio/demo-432-pad.wav" | relURL }}"
+      aria-hidden="true"
+    ></audio>
+    <p class="visually-hidden" role="status" aria-live="polite" data-energy-status></p>
+    <script type="application/json" data-energy-config>{{ slice $vibe | jsonify | safeJS }}</script>
+  </section>
+
+  {{- with .Content }}
+  <div class="prose energy-note">
+    {{ . }}
+  </div>
+  {{- end }}
+</div>
+{{ end }}

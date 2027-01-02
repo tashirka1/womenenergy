@@ -49,11 +49,12 @@
 {{- $isHome := $page.IsHome -}}
 {{- $isRegular := $page.IsPage -}}
 {{- $isList := and (in (slice "section" "taxonomy" "term") $page.Kind) (not $isHome) -}}
-{{- $isCollection := and $isList (ne $page.Section "energy") -}}
 {{- $section := $page.Section -}}
 {{- $isAudio := and $isRegular (in (slice "audio" "meditations") $section) -}}
 {{- $isTest := and $isRegular (eq $section "tests") -}}
 {{- $isGuide := and $isRegular (eq $section "guides") -}}
+{{- $isVibe := and $isRegular (eq $section "energy") -}}
+{{- $isMatka := and $isRegular (eq $page.Type "matkoy") -}}
 {{- $datePublished := "" -}}
 {{- if not $page.Date.IsZero -}}
   {{- $datePublished = $page.Date.Format "2006-01-02T15:04:05-07:00" -}}
@@ -64,7 +65,7 @@
 {{- end -}}
 {{- $mainEntity := false -}}
 
-{{- if and $isRegular (not $isTest) -}}
+{{- if and $isRegular (not $isTest) (not $isVibe) (not $isMatka) -}}
   {{- $articleID := printf "%s#article" $page.Permalink -}}
   {{- $article := dict
     "@type" "Article"
@@ -203,7 +204,7 @@
 {{- end -}}
 
 {{- $pageType := "WebPage" -}}
-{{- if $isCollection -}}
+{{- if $isList -}}
   {{- $pageType = "CollectionPage" -}}
 {{- end -}}
 {{- $webPage := dict

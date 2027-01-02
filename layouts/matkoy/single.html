@@ -1,0 +1,132 @@
+{{ define "main" }}
+{{- $vibe := .Params.vibe -}}
+{{- if not $vibe -}}
+  {{- errorf "matkoy: во front matter страницы %s не заполнено поле vibe" .RelPermalink -}}
+{{- end -}}
+{{- $linkTitle := "" -}}
+{{- $linkHref := "" -}}
+{{- with $vibe.link -}}
+  {{- with .title -}}{{- $linkTitle = . -}}{{- end -}}
+  {{- with .href -}}{{- $linkHref = . | relURL -}}{{- end -}}
+{{- end -}}
+{{- $config := dict
+  "id" $vibe.id
+  "emoji" $vibe.emoji
+  "title" $vibe.title
+  "tagline" $vibe.tagline
+  "accent" ($vibe.accent | default "rose")
+  "note" ($vibe.note | default "")
+  "breath" $vibe.breath
+  "steps" $vibe.steps
+  "final" $vibe.final
+  "link" (dict "title" $linkTitle "href" $linkHref)
+-}}
+
+<div class="container energy-page matka-page">
+  <header class="matka-hero">
+    <div class="matka-hero__copy">
+      <p class="matka-kicker">Дыхательная практика · 3 минуты</p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="matka-lead">{{ . }}</p>
+      {{- end }}
+      <div class="matka-stickers" aria-hidden="true">
+        <span class="matka-sticker matka-sticker--yellow">3 минуты</span>
+        <span class="matka-sticker matka-sticker--pink">охи-ахи</span>
+        <span class="matka-sticker matka-sticker--lilac">курс не нужен</span>
+        <span class="matka-sticker matka-sticker--white">тихая музыка</span>
+      </div>
+    </div>
+    <div class="matka-hero__stamp" aria-hidden="true">
+      <span class="matka-hero__three">3</span>
+      <span class="matka-hero__stamp-text">лёгкое<br>уже с тобой</span>
+    </div>
+  </header>
+
+  <div class="matka-marquee" aria-hidden="true">
+    <div class="matka-marquee__track">
+      <span>сквозное дыхание</span><span>третье лёгкое</span><span>охи-ахи</span><span>курс не нужен</span>
+      <span>сквозное дыхание</span><span>третье лёгкое</span><span>охи-ахи</span><span>курс не нужен</span>
+    </div>
+  </div>
+
+  <section
+    class="matka-practice"
+    data-energy-vibe
+    data-energy-start-label="Подышать"
+    data-energy-pause-label="Пауза"
+    data-energy-resume-label="Продолжить"
+    aria-label="Дыхание маткой — практика на 3 минуты"
+  >
+    <div class="energy-session matka-session energy-accent--rose" data-energy-session tabindex="-1">
+      <div class="energy-session__top">
+        <p class="energy-session__vibe"><span data-energy-session-emoji aria-hidden="true">{{ $vibe.emoji }}</span> <span data-energy-session-name>{{ $vibe.title }}</span></p>
+        <div class="energy-session__tools">
+          <button class="energy-music matka-music" type="button" data-energy-music-toggle aria-pressed="true">
+            <span aria-hidden="true">♪</span> Фон
+          </button>
+          <p class="energy-session__timer" role="timer" aria-label="Осталось времени" data-energy-timer>03:00</p>
+        </div>
+      </div>
+      <p class="energy-caution" role="note" data-energy-session-note>{{ $vibe.note }}</p>
+      <div class="energy-session__body">
+        <div class="energy-breath matka-breath" aria-hidden="true">
+          <span class="matka-breath__badge">третье лёгкое</span>
+          <div class="energy-breath__circle matka-breath__circle" data-energy-breath><span>3</span></div>
+          <p class="energy-breath__label" data-energy-breath-label>Дыши</p>
+        </div>
+        <div class="energy-session__copy">
+          <p class="energy-session__text" data-energy-stage-text>{{ (index $vibe.steps 0).text }}</p>
+          <div class="energy-session__actions">
+            <button class="energy-button energy-button--ghost" type="button" data-energy-pause>Подышать</button>
+            <button class="energy-button energy-button--text" type="button" data-energy-copy-link>Скопировать ссылку</button>
+            <button class="energy-button energy-button--text" type="button" data-energy-stop hidden>Хватит</button>
+            <a class="energy-button energy-button--text" href="{{ "energy/" | relURL }}">К вайбикам</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="energy-result matka-result energy-accent--rose" data-energy-result tabindex="-1" hidden>
+      <p class="matka-result__eyebrow">Охи-ахи, готово</p>
+      <p class="energy-result__vibe"><span data-energy-result-emoji aria-hidden="true">{{ $vibe.emoji }}</span> <span data-energy-result-name>{{ $vibe.title }}</span></p>
+      <blockquote class="energy-result__phrase" data-energy-result-phrase>{{ $vibe.final }}</blockquote>
+      <a
+        class="energy-result__link"
+        data-energy-result-link
+        href="{{ $linkHref }}"
+        {{- if not $linkHref }} hidden{{ end }}
+      >{{ $linkTitle }}</a>
+      <p class="energy-caution" role="note" data-energy-result-note>{{ $vibe.note }}</p>
+      <div class="matka-certificate" aria-hidden="true">
+        <p>Сертификат подышавшей</p>
+        <strong>3 минуты сквозного дыхания</strong>
+        <span>Третье лёгкое: в деле</span>
+        <em>можно выдохнуть</em>
+      </div>
+      <div class="energy-result__actions">
+        <button class="energy-button energy-button--primary" type="button" data-energy-restart>Подышать ещё</button>
+        <button class="energy-button energy-button--text" type="button" data-energy-copy-link>Скопировать ссылку</button>
+        <a class="energy-button energy-button--ghost" href="{{ "energy/" | relURL }}">К вайбикам</a>
+      </div>
+    </div>
+
+    <audio
+      class="energy-audio"
+      data-energy-audio
+      loop
+      preload="none"
+      src="{{ "audio/demo-432-pad.wav" | relURL }}"
+      aria-hidden="true"
+    ></audio>
+    <p class="visually-hidden" role="status" aria-live="polite" data-energy-status></p>
+    <script type="application/json" data-energy-config>{{ slice $config | jsonify | safeJS }}</script>
+  </section>
+
+  {{- with .Content }}
+  <div class="prose matka-note">
+    {{ . }}
+  </div>
+  {{- end }}
+</div>
+{{ end }}

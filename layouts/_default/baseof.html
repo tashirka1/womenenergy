@@ -35,7 +35,7 @@
   <meta name="application-name" content="{{ $siteTitle }}">
   <meta name="apple-mobile-web-app-title" content="{{ $siteTitle }}">
 
-  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:type" content="{{ if and .IsPage (ne .Section "energy") (ne .Type "matkoy") }}article{{ else }}website{{ end }}">
   <meta property="og:site_name" content="{{ $siteTitle }}">
   <meta property="og:title" content="{{ $pageTitle }}">
   <meta property="og:description" content="{{ $description }}">

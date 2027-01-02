@@ -1,0 +1,23 @@
+{{- $vibes := slice -}}
+{{- range .Params.vibes -}}
+  {{- $linkTitle := "" -}}
+  {{- $linkHref := "" -}}
+  {{- with .link -}}
+    {{- with .title -}}{{- $linkTitle = . -}}{{- end -}}
+    {{- with .href -}}{{- $linkHref = . | relURL -}}{{- end -}}
+  {{- end -}}
+  {{- $vibes = $vibes | append (dict
+    "id" .id
+    "emoji" .emoji
+    "title" .title
+    "tagline" .tagline
+    "accent" (.accent | default "butter")
+    "note" (.note | default "")
+    "breath" .breath
+    "steps" .steps
+    "final" .final
+    "link" (dict "title" $linkTitle "href" $linkHref)
+    "url" (printf "energy/%s/" .id | relURL)
+  ) -}}
+{{- end -}}
+{{- return $vibes -}}

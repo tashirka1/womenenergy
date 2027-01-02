@@ -22,7 +22,8 @@
    17. Фильтры каталога курсов
    18. Правовые страницы и 404
    19. Вайб-зарядка (страница /energy/)
-   20. Адаптивность и reduced motion
+   20. Дыхание маткой (страница /dyhanie-matkoy/)
+   21. Адаптивность и reduced motion
    ========================================================================== */
 
 /* ==========================================================================
@@ -2365,6 +2366,51 @@ h4 {
   gap: 1rem;
 }
 
+.energy-session__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.energy-music {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.4rem;
+  padding: 0.4rem 0.75rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  background: var(--color-surface-alt);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-soft);
+}
+
+@media (hover: hover) {
+  .energy-music:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.energy-music[aria-pressed="true"] {
+  color: var(--color-bg);
+  background: var(--color-ink);
+}
+
+.energy-music[aria-pressed="false"] {
+  opacity: 0.6;
+}
+
 .energy-caution {
   margin: 1rem 0 0;
   padding: 0.65rem 0.85rem;
@@ -2612,7 +2658,376 @@ h4 {
 }
 
 /* ==========================================================================
-   20. Адаптивность и reduced motion
+   20. Дыхание маткой (страница /dyhanie-matkoy/)
+   ========================================================================== */
+
+.matka-promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  border: 2px solid var(--color-ink);
+  border-radius: 1.5rem;
+  background: linear-gradient(120deg, #ffe58f, #ffb7d3);
+  box-shadow: 6px 7px 0 rgba(44, 37, 35, 0.16);
+  transform: rotate(-0.35deg);
+}
+
+.matka-promo__eyebrow {
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.matka-promo h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.matka-promo p {
+  max-width: 36rem;
+  color: var(--color-ink);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.matka-promo__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  color: var(--color-bg);
+  background: var(--color-ink);
+  box-shadow: 2px 3px 0 rgba(44, 37, 35, 0.2);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s var(--ease-soft);
+}
+
+@media (hover: hover) {
+  .matka-promo__link:hover {
+    color: var(--color-bg);
+    background: var(--color-rose-ink);
+    transform: translateY(-2px);
+  }
+}
+
+.matka-page {
+  --matka-ink: #201a1f;
+  --matka-hot: #ff5fa8;
+  --matka-pink: #ffb7dc;
+  --matka-yellow: #ffe34a;
+  --matka-lilac: #c8b4ff;
+  --matka-paper: #fff6ee;
+  position: relative;
+  margin-top: 0.25rem;
+  padding: clamp(1rem, 3vw, 2.2rem);
+  border: 2px solid var(--matka-ink);
+  border-radius: 2rem;
+  background-color: var(--matka-paper);
+  background-image: radial-gradient(rgba(255, 95, 168, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+  box-shadow: 7px 7px 0 var(--matka-ink);
+}
+
+.matka-hero {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding-bottom: 1.2rem;
+}
+
+.matka-kicker {
+  margin: 0 0 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.matka-hero h1 {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  margin: 0;
+  color: var(--matka-ink);
+  font-family: var(--font-body);
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.matka-hero h1::after {
+  content: "";
+  position: absolute;
+  right: -0.08em;
+  bottom: 0.08em;
+  left: -0.08em;
+  z-index: -1;
+  height: 0.28em;
+  border-radius: 0.1em;
+  background: var(--matka-yellow);
+  transform: rotate(-1deg);
+}
+
+.matka-lead {
+  max-width: 40rem;
+  margin-top: 1rem;
+  color: var(--matka-ink);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.matka-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+}
+
+.matka-sticker {
+  display: inline-flex;
+  padding: 0.4rem 0.65rem;
+  border: 1.5px solid var(--matka-ink);
+  border-radius: 0.8rem;
+  box-shadow: 3px 4px 0 var(--matka-ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.matka-sticker--yellow { background: var(--matka-yellow); transform: rotate(-1.5deg); }
+.matka-sticker--pink { color: #fff; background: var(--matka-hot); transform: rotate(1deg); }
+.matka-sticker--lilac { background: var(--matka-lilac); transform: rotate(-0.6deg); }
+.matka-sticker--white { background: #fff; transform: rotate(1.4deg); }
+
+.matka-hero__stamp {
+  display: grid;
+  justify-items: center;
+  justify-self: start;
+  gap: 0.25rem;
+  width: min(100%, 13rem);
+  padding: 1rem 1rem 1.2rem;
+  border: 2px solid var(--matka-ink);
+  border-radius: 1.4rem;
+  background: #fff;
+  box-shadow: 5px 6px 0 var(--matka-ink);
+  text-align: center;
+  transform: rotate(2deg);
+}
+
+.matka-hero__three {
+  color: var(--matka-hot);
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 12vw, 7rem);
+  font-weight: 600;
+  line-height: 0.7;
+}
+
+.matka-hero__stamp-text {
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.matka-marquee {
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border-block: 2px solid var(--matka-ink);
+  color: #fff;
+  background: var(--matka-hot);
+  transform: rotate(-0.35deg);
+}
+
+.matka-marquee__track {
+  display: flex;
+  gap: 1.2rem;
+  width: max-content;
+  padding: 0.55rem 0;
+  font-size: 0.67rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: matka-marquee 24s linear infinite;
+}
+
+@keyframes matka-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.matka-page .energy-session,
+.matka-page .energy-result {
+  border-width: 2px;
+  border-color: var(--matka-ink);
+  box-shadow: 6px 7px 0 var(--matka-ink);
+}
+
+.matka-page .matka-session {
+  background: linear-gradient(140deg, #fff8fb, var(--matka-pink));
+}
+
+.matka-page .matka-result {
+  background: linear-gradient(140deg, #fff8ee, var(--matka-pink));
+}
+
+.matka-page .energy-session__vibe {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.matka-page .energy-session__timer {
+  background: var(--matka-yellow);
+}
+
+.matka-page .energy-caution {
+  border-left-color: var(--matka-hot);
+  background: rgba(255, 250, 236, 0.85);
+}
+
+.matka-breath {
+  gap: 0.35rem;
+}
+
+.matka-breath__badge {
+  display: inline-flex;
+  padding: 0.3rem 0.55rem;
+  border: 1.5px solid var(--matka-ink);
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: 2px 3px 0 var(--matka-ink);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+.matka-breath__circle {
+  color: var(--matka-ink);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 4.2rem);
+  font-weight: 600;
+  background: radial-gradient(circle at 32% 28%, #fff, var(--matka-hot) 72%);
+}
+
+.matka-result__eyebrow {
+  margin: 0;
+  color: var(--color-rose-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.matka-certificate {
+  width: min(100%, 23rem);
+  margin: 1.1rem auto 0;
+  padding: 1rem 1rem 0.95rem;
+  border: 1.5px dashed var(--matka-ink);
+  border-radius: 0.9rem;
+  background: #fffbe0;
+  text-align: center;
+  transform: rotate(-0.8deg);
+}
+
+.matka-certificate p {
+  margin: 0;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.matka-certificate strong {
+  display: block;
+  margin: 0.3rem 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.matka-certificate span {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.matka-certificate em {
+  display: inline-block;
+  margin-top: 0.55rem;
+  padding: 0.25rem 0.55rem;
+  border: 1.5px solid var(--matka-hot);
+  border-radius: 0.5rem;
+  color: var(--matka-hot);
+  font-size: 0.62rem;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+.matka-note {
+  max-width: var(--reading);
+  margin-top: clamp(2rem, 5vw, 3rem);
+  margin-inline: auto;
+  padding-top: 1.5rem;
+  border-top: 2px dashed var(--matka-ink);
+}
+
+.matka-note h2 {
+  font-family: var(--font-body);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 48rem) {
+  .matka-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .matka-hero__stamp {
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matka-marquee__track {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   21. Адаптивность и reduced motion
    ========================================================================== */
 
 @media (min-width: 30rem) {
