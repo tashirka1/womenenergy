@@ -31,7 +31,6 @@ summaryLength = 30
 # Плоские ЧПУ: без дат, вложенных папок и лишних сегментов.
 [permalinks.page]
   practices = "/practices/:slug/"
-  affirmations = "/affirmations/:slug/"
   tests = "/tests/:slug/"
   blog = "/blog/:slug/"
   guides = "/guides/:slug/"
@@ -99,10 +98,6 @@ summaryLength = 30
   url = "/energy/"
   weight = 35
 
-[[menus.main]]
-  name = "Аффирмации"
-  url = "/affirmations/"
-  weight = 40
 
 [[menus.main]]
   name = "Тесты"

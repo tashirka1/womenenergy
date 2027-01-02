@@ -21,7 +21,7 @@
 
 1. **Контент (`content/`)**:
    - Только Markdown и front matter. Бизнес-логики и инлайн-скриптов здесь нет.
-   - Разделы — папки (`blog/`, `audio/`, `meditations/`, `practices/`, `affirmations/`, `tests/`, `guides/`, `energy/`).
+   - Разделы — папки (`blog/`, `practices/`, `tests/`, `guides/`, `energy/`).
    - Для вставки виджетов используются только шорткоды (`audio`, `offer`, `affirmations`, `rsy`, `legal-contact`).
    - В `/blog/` запрещены шорткод `offer` и внешние ссылки `http(s)://`: CI проверяет `public/blog` и роняет сборку.
 

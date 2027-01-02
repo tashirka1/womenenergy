@@ -4,6 +4,8 @@ eyebrow: "Аффирмации"
 description: "Десять фраз для тех дней, когда хочется вернуть себе право быть неидеальной."
 date: 2026-12-22T09:00:00+03:00
 slug: "prinyatie-sebya"
+aliases:
+  - "/affirmations/prinyatie-sebya/"
 tags:
   - "аффирмации"
   - "принятие"

@@ -61,7 +61,7 @@ Production-домен — `https://femflow.ru/`. В CI `baseURL` подстав�
 
 ## Аффирмации
 
-Список фраз хранится во front matter страницы в поле `items`, а в тексте используется шорткод:
+Аффирмации входят в раздел «Практики»: страница `/practices/prinyatie-sebya/`, старый адрес `/affirmations/prinyatie-sebya/` ведёт на новый через alias. Список фраз хранится во front matter страницы в поле `items`, а в тексте используется шорткод:
 
 ```go-html-template
 {{< affirmations >}}

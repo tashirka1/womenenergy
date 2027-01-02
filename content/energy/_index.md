@@ -94,7 +94,7 @@ vibes:
     final: "Я могу доверять себе и отпускать лишнее."
     link:
       title: "Аффирмации «Принятие себя»"
-      href: "/affirmations/prinyatie-sebya/"
+      href: "/practices/prinyatie-sebya/"
 
   - id: "zakrylas"
     emoji: "🐚"
